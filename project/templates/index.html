@@ -1,24 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-    <title>IOT House UG Software Development Project</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Libs -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.8.0/p5.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
-    <script src="static/MessageHandler.js"></script>
-    <script src="static/script.js"></script>
 
+<!-- Setting up the title of the page -->
+  <title> NeuroTechGame View</title>
+
+ <!-- conntecting index to the style.css -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+
+  <!-- Reference - Google, intially had problem in setting up  three.js. To solve external tools was used  -->
+  <!--This helps in finding and importing the JavaScript modules  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.148.0/build/three.module.js",
+      "three/examples/jsm/": "https://unpkg.com/three@0.148.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-    <h1>UG Software Development: IOT House</h1>
-        
-    <!-- In the message handler  -->
-    <textarea id="messages" rows="10" cols="50" readonly></textarea>
+  
 
-    <script src="static/sketch.js"></script> 
+    <!--setting up the three-canvas   -->
+  <canvas id="three-canvas"></canvas>
+  
     
+<!-- Bedroom Container  for the neuroTech-->
+ <!-- This is for the intial page which will be shown to the user -->
+
+  <div id="ui">
+    <h1> NeuroTech 🌍</h1>
+ <!-- User can control and play the game -->
+    <div id="planet-controls" class="controls">
+      <h2>Planet View</h2>
+      <p id="status-text">Status: Main Menu </p>
+       <!-- Button to play -->
+      <button id="zoom-to-city-button">Play</button>
+    </div>
+
+
+ <!-- This is for the second  page controls  which will be shown to the user -->
+
+
+ <div id="city-controls" class="controls" style="display: none;">
+  <h2>House View</h2>
+  <p id="status-text-city">Status: Managing the House</p>
+  <div class="city-buttons"><!-- Bedroom button -->
+    <button id="enter-bathroom-button">Enter Bathroom</button> <!-- Bedroom button -->
+    <button id="enter-livingroom-button">Enter Living Room</button><!-- Bedroom button -->
+    <button id="enter-bedroom-button">Enter Bedroom</button> <!-- Bedroom button -->
+    <button id="Toggle-button">Toggle Lights</button> <!-- Bedroom button -->
+    <button id="zoom-to-planet-button">Back to Main Menu</button><!-- Bedroom button -->
+  </div>
+</div>
+
+ 
+
+
+ 
+
+  <!-- setting up the script, conntecting it with the main.js and planet.js-->
+    <!-- we had little problem, but stackoverflow helped it -->
+  
+  <script type="module" src="{{ url_for('static', filename='planet.js') }}"></script>
+   
+  <script type="module" src="{{ url_for('static', filename='main.js') }}"></script>
+
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  
+
 </body>
 </html>

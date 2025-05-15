@@ -103,3 +103,4 @@ class MessageHandler {
     }
   }
 }
+export default MessageHandler;
