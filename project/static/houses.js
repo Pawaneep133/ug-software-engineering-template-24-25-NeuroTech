@@ -146,6 +146,15 @@ export class HouseBuilding {
 
 
 
+
+
+
+
+
+
+
+
+
     // Here, we will be creating outer walls of the house.
     // This will be outer wall of the house 
     // Setting of left side wall of  the house, with thickness, height and position 
@@ -168,7 +177,7 @@ export class HouseBuilding {
    // Here, we have define 3 variable for room, setting the position, the colour and name of the room.
     const bathroom = new Room(this.scene, 'Bathroom', x - 280, z - 360, 700, 540, 0x87CEEB); // Bathroom
     const bedroom = new Room(this.scene, 'Bedroom', x - 280, z + 280, 700, 700, 0xE6E6FA); // Bedroom
-    const kitchen  = new Room(this.scene, 'Kitchen',  x + 350, z + 0, 550, 1251, 0x90EE90); // Kitchen
+    const kitchen  = new Room(this.scene, 'Kitchen',  x + 350, z + 0, 550, 1251, 0x90EE90); // 
 
 
 
