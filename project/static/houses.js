@@ -81,8 +81,7 @@ export class HouseBuilding {
 
 
 
-  
-    
+
 
 
 
