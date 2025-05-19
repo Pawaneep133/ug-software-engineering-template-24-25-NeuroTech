@@ -1,9 +1,12 @@
 // livingroom.js
+// This is the script for livingroom.js, which manages the livingroom of the house, such as room, light, camera, player etc 
 // Here, we will be importing the three.js
 import * as THREE from 'three';
 // Here, we will be importing cannon-es 
 // CANNON will be used in building the scene in first person, collision, gravity etc.
 import * as CANNON from 'https://cdn.skypack.dev/cannon-es';
+
+
 
 // Here we will be exporting the class that builds and run the living room.
 export class LivingRoomHouse {
@@ -45,8 +48,16 @@ export class LivingRoomHouse {
     this._createRoomLights();
     // Adding room to the scene 
     this._createRoomLivingroom();
+   // Create the player in the room by adding physics object
+    this._createRoomPlayer();
+  // Keyboard cosntrols for the player, for the input. 
+    this._addKeyboardListenersInput();
+
+    
     // Starting the rendering loop 
     this._RenderLoop();
+
+    
   }
 
 
@@ -79,6 +90,7 @@ export class LivingRoomHouse {
       new THREE.PlaneGeometry(width, depth),
       new THREE.MeshStandardMaterial({ color: 0x888888 })
     );
+
 
 
    
@@ -135,12 +147,67 @@ export class LivingRoomHouse {
 // setting up the ceiling for the room 
     addingWall(width, 0.2, depth, 0, height, 0);
   }
+////////////////////////////////////////////////////////
+// Here we will be creating the player as an physical object
+  _createRoomPlayer() {
+  // Creating the shape for the player, with the radius 0.5
+  const shape = new CANNON.Sphere(0.5);
+  // Creating the body which consist of mass, shape and the position 
+  // Reference - Google, Youtube videos
+  // I have to use varies tools, including youtube in uderstanding how body works.
+  this.playerBody = new CANNON.Body({
+    mass: 5, // Mass, so it moves like earth ds
+    shape,
+    position: new CANNON.Vec3(0, 1, 4), // setting up the position 
+    
+  });
+  // adding the body to the world 
+  this.world.addBody(this.playerBody);
+}
+
+
+// Reference - Google 
+// I have obtained this code from google website, stack overflow
+_addKeyboardListenersInput() {
+  window.addEventListener('keydown', e => this.keys[e.code] = true); // selecting the mark down the key
+  window.addEventListener('keyup', e => this.keys[e.code] = false);  // selecting the mark up the key
+}
+
+
+
+// Here, we will be setting off the movement of the player.
+_PlayerhandleMovement() {
+  // setting out the speed
+  const speed = 5;
+  // setting out the  velocity 
+  const vel = this.playerBody.velocity;
+
+  vel.x = 0;
+  vel.z = 0;
+// Moving forward "W"
+  if (this.keys['KeyW']) vel.z -= speed;
+// Moving backward "S"
+  if (this.keys['KeyS']) vel.z += speed;
+// Moving left "A" 
+  if (this.keys['KeyA']) vel.x -= speed;
+// Moving right "D"
+  if (this.keys['KeyD']) vel.x += speed;
+}
 
   // Creating the render loop
   // Reference Stack Overflow 
   _RenderLoop = () => {
     requestAnimationFrame(this._RenderLoop);
     const delta = this.clock.getDelta();
+  
+    // Handing the movement of the player every frame 
+    this._PlayerhandleMovement(); // Handle movement on every frame
+    // Step physics simulation
+    this.world.step(1 / 60, delta); 
+
+   const pos = this.playerBody.position; // Here, we will be getting the player position
+   this.camera.position.set(pos.x, pos.y + 0.5, pos.z); // Here, we will be setting the player with the camera, where camera will be followed with camera
+   this.camera.lookAt(pos.x, pos.y + 0.5, pos.z - 1); // Look forward
 
   
     this.renderer.render(this.scene, this.camera);  // Rendering the scene from the camera view
