@@ -11,7 +11,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { planetMainMenuScene } from '/static/planet.js';
 // importing the MessageHandler from the static folder 
 import MessageHandler from '/static/MessageHandler.js';
-
+// importing the HouseBuilding from the static houses.js 
+import { HouseBuilding } from '/static/houses.js';
 
 
 
@@ -62,6 +63,8 @@ class ThreejsSceneManager {
     // This was mainly use to keep the code clean and organise for the teams in NeuroTech.
     this._initHouseLights(); // private function for  the light
     this._initHouseGround(); // private function for the ground 
+    // private function for the inputing the house in the scene 
+    this._initHouse();
 
     // Showing the player, first the Main Menu Scene, which is called planet
     this.currentSceneNeuroTech = 'planet';
@@ -116,8 +119,14 @@ class ThreejsSceneManager {
 
 
 
-
-
+ _initHouse() {
+    try {
+      const houseBuilder = new HouseBuilding(this.HouseScene);
+      houseBuilder.buildAllHouses();
+    } catch (error) {
+      console.error('Error creating houses:' );
+    }
+  }
 
 
 
