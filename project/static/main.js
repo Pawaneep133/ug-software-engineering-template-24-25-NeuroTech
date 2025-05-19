@@ -15,8 +15,64 @@ import MessageHandler from '/static/MessageHandler.js';
 import { HouseBuilding } from '/static/houses.js';
 
 
+// This class will be used in building single room such as bedroom with a floor, four walls into the big house.
+class Room { // Name of the class 
+  // Constructor, Scene, name of the room, position of the room, width and depth. 
+  constructor(scene, name, x, z, width, depth, color = 0xd3d3d3) {
+    this.scene = scene; // scene 
+    this.name = name; // name of the room
+    this.x = x;// x position 
+    this.z = z; //  z osition 
+    this.width = width; //  width
+    this.depth = depth;  //  depth 
+    this.color = color;  // colour 
+    this.wallHeight = 390; // wall height
+    this.wallThickness = 10; // wall thinckness 
 
+    // Calling helper methods to construct the rooms with floor and wall
+    // Calling floor  Method
+    this.buildroomFloor();
 
+    // Calling wall Method 
+    this.buildroomWalls();
+  }
+
+  //  Method to create floor around the rooms 
+  buildroomFloor() {
+    const geometry = new THREE.BoxGeometry(this.width, 2, this.depth); // setting up box geometry
+    const material = new THREE.MeshStandardMaterial({ color: this.color }); // create the colour material for actual floor 
+    const floor = new THREE.Mesh(geometry, material); // Combining the floor and the actual material
+    floor.position.set(this.x, 1, this.z); // position sighly above the floor 
+    this.scene.add(floor); // adding the floor to the scene 
+  }
+
+  // Herem we will be setting Method to create wall around the rooms 
+
+  buildroomWalls() {
+    const h = this.wallHeight / 2;
+    const t = this.wallThickness;
+    const w = this.width;
+    const d = this.depth;
+
+    const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x888888 });
+
+    const walls = [
+      { w: t, h: this.wallHeight, d: d, x: this.x - w / 2, z: this.z }, // Left
+      { w: t, h: this.wallHeight, d: d, x: this.x + w / 2, z: this.z }, // Right
+      { w: w, h: this.wallHeight, d: t, x: this.x, z: this.z - d / 2 }, // Front
+      { w: w, h: this.wallHeight, d: t, x: this.x, z: this.z + d / 2 }  // Back
+    ];
+
+    walls.forEach(({ w, h, d, x, z }) => {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geo, wallMaterial);
+      mesh.position.set(x, h / 2, z);
+      this.scene.add(mesh);
+    });
+  }
+
+ 
+}
 
 
 // Setting up the main ThreejsSceneManager
