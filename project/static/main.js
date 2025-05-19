@@ -13,6 +13,9 @@ import { planetMainMenuScene } from '/static/planet.js';
 import MessageHandler from '/static/MessageHandler.js';
 // importing the HouseBuilding from the static houses.js 
 import { HouseBuilding } from '/static/houses.js';
+// importing the LivingRoomHouse
+import { LivingRoomHouse } from '/static/livingroom.js';
+
 
 
 
@@ -169,6 +172,21 @@ class ThreejsSceneManager {
     document.getElementById('reset-button')?.addEventListener('click', () => {
       resetEffectsCity(this.HouseScene); 
     });
+  const livingroomBtn = document.getElementById('enter-livingroom-button'); // Get the button element
+if (livingroomBtn) {
+  livingroomBtn.addEventListener('click', () => { // Set up click event listener
+    const canvas = document.getElementById('three-canvas'); // Get main 3D canvas
+    const container = document.getElementById('livingroom-container'); // Get container for living room experience
+
+    if (canvas) canvas.style.display = 'none'; // Hide the main canvas
+    if (container) {
+      container.style.display = 'block'; // Show the living room container
+      new LivingRoomHouse(container); // Start the living room experience
+    } else {
+      console.error('Missing #livingroom-container in HTML'); // Log error if container not found
+    }
+  });
+}
   }
 
 
