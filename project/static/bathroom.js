@@ -242,7 +242,7 @@ _RoomSwitching() {
   if (BedroomButton) {
      // call the switchRoom function and go to bathroom.js file
     BedroomButton.onclick = () => import('/static/bedroom.js')
-      .then(mod => switchRoom('bedroom-container', mod.BedroomExperience)); // setting out class beforhand 
+      .then(mod => switchRoom('bedroom-container', mod.BedroomHouse)); // setting out class beforhand 
   }
 }
 

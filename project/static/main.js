@@ -17,6 +17,8 @@ import { HouseBuilding } from '/static/houses.js';
 import { LivingRoomHouse } from '/static/livingroom.js';
 // importing BathroomHouse from bathroom.js
 import { BathroomHouse } from '/static/bathroom.js';
+// importing BathroomHouse from bedroom.js
+import { BedroomHouse } from '/static/bedroom.js';
 
 
 // Setting up the main ThreejsSceneManager
@@ -207,6 +209,33 @@ class ThreejsSceneManager {
         }
       });
     }
+    
+// Get the button element
+  const bedroomButton = document.getElementById('enter-bedroom-button');
+if (bedroomButton) {
+   // Set up click event listener
+  bedroomButton.addEventListener('click', () => {
+    const canvas = document.getElementById('three-canvas');
+     // Get container for Bedroom
+    const container = document.getElementById('bedroom-container');
+        // Hide the main canvas
+    if (canvas) canvas.style.display = 'none';
+    if (container) {
+      container.style.display = 'block';
+         // Show the Bedroom container
+      new BedroomHouse(container);
+    } else {
+      console.error('error');
+    }
+  });
+}
+
+
+
+  
+
+
+  
 
 
   }
