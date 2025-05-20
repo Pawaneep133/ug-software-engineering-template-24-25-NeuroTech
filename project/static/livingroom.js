@@ -52,6 +52,10 @@ export class LivingRoomHouse {
     this._createRoomPlayer();
   // Keyboard cosntrols for the player, for the input. 
     this._addKeyboardListenersInput();
+    // Adding the setup switching, where players will be able to switch between scenes
+    this._RoomSwitching();
+    // Adding BackToMainMenu to make sure player able to travel back to main menu page 
+    this._BackToMainMenu();
 
     
     // Starting the rendering loop 
@@ -91,9 +95,6 @@ export class LivingRoomHouse {
       new THREE.MeshStandardMaterial({ color: 0x888888 })
     );
 
-
-
-   
     // Rotate the floor to lay down
     floor.rotation.x = -Math.PI / 2;
     // shows shadow on the floor
@@ -193,7 +194,78 @@ _PlayerhandleMovement() {
 // Moving right "D"
   if (this.keys['KeyD']) vel.x += speed;
 }
+// Here we will be defining the room switching method, to help room switch. 
+_RoomSwitching() {
+  // Refeence that the main canvas will be  render.
+  const canvas = document.getElementById('three-canvas');
+  // Here we will be making an helper function, which take the room if and class that calls the class which i will be setting up through out the files
+  const switchRoom = (roomId, RoomExperience) => {
+    // Here, we have set none, it will hide the page that user currently are.
+    this.container.style.display = 'none';
 
+    /// Reference - Using Google, other tools to understand  below  concept on how different conatiners works
+    // And i have obtained this code from stack overflow, other website 
+
+    // The  list will be loop through, it will be hide the room that an user is currently at 
+    ['bathroom-container', 'livingroom-container', 'bedroom-container'].forEach(id => {
+      if (id !== roomId) document.getElementById(id)?.style?.setProperty('display', 'none');
+    });
+
+    
+    // I have created variable which stores the room if 
+    const newContainer = document.getElementById(roomId);
+    // If newContainer
+    if (newContainer) {
+      // Hide the main canvas 
+      canvas.style.display = 'none';
+      // Block it
+      newContainer.style.display = 'block';
+    // Create an instance of the new room,
+      new RoomExperience(newContainer);
+    } else {
+      console.error(`Error`);
+    }
+  };
+ 
+  //  Here we will be defining the variable, and getting the element which we have set in the html file 
+  const bathroomButton = document.getElementById('enter-bathroom-button');
+  // if bathroomBtu
+  if (bathroomButton) {
+    // call the switchRoom function and go to bathroom.js file
+    bathroomButton.onclick = () => import('/static/bathroom.js')
+      .then(mod => switchRoom('bathroom-container', mod.BathroomHouse)); // setting out class beforhand 
+  }
+ //  Here we will be defining the variable, and getting the element which we have set in the html file 
+  const BedroomButton = document.getElementById('enter-bedroom-button');
+    // if BedroomButton
+  if (BedroomButton) {
+     // call the switchRoom function and go to bathroom.js file
+    BedroomButton.onclick = () => import('/static/bedroom.js')
+      .then(mod => switchRoom('bedroom-container', mod.BedroomHouse)); // setting out class beforhand 
+  }
+}
+
+
+
+// Here, we will be creating an method inside the class, so when the user is in room, they can go back to the main menu page
+_BackToMainMenu() {
+  // Here, i have set up an variable, which gets the button from the html
+  const planetButton = document.getElementById('zoom-to-planet-button');
+  // if planetButton preses
+  if (planetButton) {
+    planetButton.onclick = () => {
+      //This is a loop that goes through all room container IDs. and hides all all containers
+      ['bathroom-container', 'livingroom-container', 'bedroom-container'].forEach(id => {
+        document.getElementById(id)?.style?.setProperty('display', 'none');
+      });
+      //	Retrieves the main menu page used by Three.js to render.
+      const canvas = document.getElementById('three-canvas');
+      if (canvas) canvas.style.display = 'block';
+      document.getElementById('planet-controls')?.style?.setProperty('display', 'block');
+      document.getElementById('city-controls')?.style?.setProperty('display', 'none');
+    };
+  }
+}
   // Creating the render loop
   // Reference Stack Overflow 
   _RenderLoop = () => {
