@@ -55,7 +55,7 @@ export class LivingRoomHouse {
     // Adding the setup switching, where players will be able to switch between scenes
     this._RoomSwitching();
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
-    this._BackToMainMenu();
+    this._setupSwitchToMainMenu();
 
     
     // Starting the rendering loop 
@@ -241,19 +241,19 @@ _RoomSwitching() {
   if (BedroomButton) {
      // call the switchRoom function and go to bathroom.js file
     BedroomButton.onclick = () => import('/static/bedroom.js')
-      .then(mod => switchRoom('bedroom-container', mod.BedroomHouse)); // setting out class beforhand 
+      .then(mod => switchRoom('bedroom-container', mod.BedroomExperience)); // setting out class beforhand 
   }
 }
 
 
 
 // Here, we will be creating an method inside the class, so when the user is in room, they can go back to the main menu page
-_BackToMainMenu() {
+_setupSwitchToMainMenu() {
   // Here, i have set up an variable, which gets the button from the html
-  const planetButton = document.getElementById('zoom-to-planet-button');
-  // if planetButton preses
-  if (planetButton) {
-    planetButton.onclick = () => {
+  const planetBtn = document.getElementById('zoom-to-planet-button');
+  // if planetBtn preses
+  if (planetBtn) {
+    planetBtn.onclick = () => {
       //This is a loop that goes through all room container IDs. and hides all all containers
       ['bathroom-container', 'livingroom-container', 'bedroom-container'].forEach(id => {
         document.getElementById(id)?.style?.setProperty('display', 'none');
