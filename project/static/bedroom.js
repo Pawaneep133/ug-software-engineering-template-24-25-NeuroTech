@@ -58,6 +58,11 @@ export class BedroomHouse {
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
     this._setupSwitchToMainMenu();
 
+  // Here we writing down the method which helps in creating the ceiling light
+     this._addCeilingRingLight();
+  // Here we writing down the method which helps in creating the TV screen
+   
+
     
     // Starting the rendering loop 
     this._RenderLoop();
