@@ -4,13 +4,19 @@ import * as THREE from 'three';
 // Reference - Threelibrary, for interactive, zoom in and out in the camera 
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+// importing the audio  from the audioRoom.js
+import { AudioManagerRoom } from './audioMenu.js';
+
+
 // This is will be main menu scene
+
 
 // This is the class for the planetMainMenuScene
 
 export class planetMainMenuScene {
     constructor(renderer) {
-        
+    const audio = new AudioManagerRoom();
+   
 
         this.renderer = renderer; // rendering 
         this.scene = new THREE.Scene(); // setting up the planet scene
@@ -26,6 +32,9 @@ export class planetMainMenuScene {
         this._createMainMenuLights();//  setup function for lights 
         this._CreatePlatformWithRing();  // setup platform and led around
         this._loadCharacterModel();   // setting up character model to the scene 
+       
+        
+        
     }
 
     // Helper function for the camera

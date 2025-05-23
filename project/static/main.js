@@ -19,6 +19,9 @@ import { LivingRoomHouse } from '/static/livingroom.js';
 import { BathroomHouse } from '/static/bathroom.js';
 // importing BathroomHouse from bedroom.js
 import { BedroomHouse } from '/static/bedroom.js';
+// importing the audio  from the audioRoom.js
+import { audio } from './audioRoom.js';
+
 
 
 // Setting up the main ThreejsSceneManager
@@ -155,6 +158,9 @@ class ThreejsSceneManager {
 
       // Displaying  city-controls and hiding the planet-controls
       document.getElementById('city-controls').style.display = 'block';
+       audio.playplanetPageSound(); // playing the sound 
+     
+      
     });
 
 
@@ -164,11 +170,14 @@ class ThreejsSceneManager {
       this.currentSceneNeuroTech = 'planet';// setting the current scene to planet
       this._Smooting_zoom_House(this.planetMainMenuScene.getCamera(), new THREE.Vector3(0, 700, 1800), new THREE.Vector3(0, 0, 0));
       document.getElementById('city-controls').style.display = 'none';
-
       // Displaying  city-controls and hiding the planet-controls
       document.getElementById('planet-controls').style.display = 'block';
+      audio.stopplanetPageSound();    // playing the sound 
+     
+     
+      
     });
-
+ 
 
     // Reseting all of the events in the scene 
     document.getElementById('reset-button')?.addEventListener('click', () => {
