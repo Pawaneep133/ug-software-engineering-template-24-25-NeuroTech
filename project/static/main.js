@@ -126,7 +126,7 @@ class ThreejsSceneManager {
       const houseBuilder = new HouseBuilding(this.HouseScene);
       houseBuilder.buildAllHouses();
     } catch (error) {
-      console.error('Error creating houses:' );
+      console.error('Error creating houses' );
     }
   }
 
@@ -162,7 +162,7 @@ class ThreejsSceneManager {
    // Back to 2 second page
     document.getElementById('zoom-to-planet-button')?.addEventListener('click', () => { // when click on button
       this.currentSceneNeuroTech = 'planet';// setting the current scene to planet
-      this._Smooting_zoom_House(this.planetMainMenuScene.getCamera(), new THREE.Vector3(100, 4000, 3000), new THREE.Vector3(0, 0, 0));
+      this._Smooting_zoom_House(this.planetMainMenuScene.getCamera(), new THREE.Vector3(0, 700, 1800), new THREE.Vector3(0, 0, 0));
       document.getElementById('city-controls').style.display = 'none';
 
       // Displaying  city-controls and hiding the planet-controls
@@ -201,7 +201,7 @@ class ThreejsSceneManager {
         // Hide the main canvas
         if (canvas) canvas.style.display = 'none';
         if (container) {
-          container.style.display = 'block';
+          container.style.display = 'block';2
           // Show the Bathroom container
           new BathroomHouse(container);
         } else {

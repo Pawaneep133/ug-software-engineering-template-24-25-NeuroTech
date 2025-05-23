@@ -24,12 +24,12 @@ body {
   border-radius: 8px;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.6);
   z-index: 1000;
-  width: 160px; /* Compact width */
+  width: 160px; 
   transition: transform 0.3s ease-in-out;
 }
 
 #ui:hover {
-  transform: translateY(-5px); /* Subtle lift on hover */
+  transform: translateY(-5px); 
 }
 
 #ui h1 {
@@ -98,3 +98,62 @@ body {
     font-size: 10px;
     padding: 6px;
   }
+
+
+
+#planet-controls {
+  position: absolute;
+  top: 0%;
+  left: 60%;
+  transform: translateX(-50%);
+  background: #0d0d0d; 
+  color: #fff200; 
+  padding: 32px;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 0 30px rgba(255, 255, 0, 0.25);
+  z-index: 1000;
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  animation: fadeIn 0.8s ease-in-out;
+  backdrop-filter: blur(6px);
+  border: 3px solid rgba(233, 100, 18, 0.2);
+}
+
+#planet-controls h1 {
+  font-size: 2.3em;
+  margin-bottom: 20px;
+  color: #fff200;
+  text-shadow: 0 2px 10px rgba(255, 255, 0, 0.4);
+  
+}
+
+#planet-controls p {
+  font-size: 1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #f7f768;
+  
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#planet-controls button {
+  padding: 14px 32px;
+  font-size: 1.1em;
+  background: linear-gradient(135deg, #ffeb3b, #c0b200);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(255, 255, 0, 0.4);
+}
+
+#planet-controls button:hover {
+  background: linear-gradient(135deg, #ffe600, #a89b00);
+  transform: scale(1.05);
+} 
