@@ -57,8 +57,10 @@ export class BathroomHouse {
     this._RoomSwitching();
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
     this._setupSwitchToMainMenu();
-
-    
+    // adding the shower to the room
+    this._createShowerRoom();
+    // adding bathroom light to the actual room
+     this._addingBathroomLight(); 
     // Starting the rendering loop 
     this._RenderLoop();
 
@@ -85,15 +87,24 @@ export class BathroomHouse {
 // Here, i will be creating a method for room
   _createRoomLivingroom() {
     // setting out the width of the room
-    const width = 25;
+    const width = 18;
     // setting out the height of the room
-    const height = 4;
+    const height = 5.5;
     // setting out the depth of the house
-    const depth = 20;
-    
-    const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(width, depth),
-      new THREE.MeshStandardMaterial({ color: 0x888888 })
+    const depth = 15;
+   
+
+   // Here, we just sitting the titles to the rooom
+  const floorTexture = new THREE.TextureLoader().load('/static/textures/Bathroom/Tiles030_1K-JPG_Color.jpg');
+  floorTexture.wrapS = floorTexture.wrapT = THREE.RepeatWrapping;
+  //  setting  4 by 4 
+  floorTexture.repeat.set(4, 4); 
+
+  // Herem we just creating a variable that stores the width and depth of the floor 
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, depth),
+    /// adding the floor texture to the titles 
+    new THREE.MeshStandardMaterial({ map: floorTexture })
     );
 
     // Rotate the floor to lay down
@@ -114,7 +125,7 @@ export class BathroomHouse {
 
 
    // setting out the wall material 
-    const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x555555 });
+    const wallMaterial = new THREE.MeshStandardMaterial({ color: 0xaaaaaa });
 
     // Wall + Physics helper
     // Here, we create the variable create the wall
@@ -137,6 +148,9 @@ export class BathroomHouse {
       this.world.addBody(body);
     };
 
+  
+  
+
 // Here, we will be creating the actual walls of the livingroom
 // setting up  the back walll
     addingWall(width, height, 0.2, 0, height / 2, -depth / 2);
@@ -149,6 +163,43 @@ export class BathroomHouse {
 // setting up the ceiling for the room 
     addingWall(width, 0.2, depth, 0, height, 0);
   }
+
+
+// Here, i will be creating the small bulb near the ceiling for the house 
+_addingBathroomLight() {
+  // Here, we will be creating the mesh
+  this.bulb = new THREE.Mesh(
+    // Siting the bulb shape 
+    new THREE.SphereGeometry(0.25, 16, 16),
+    // Here we will be setting out the material for the bulb
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0x000000,
+      emissiveIntensity: 1.5
+    })
+  );
+
+  // Here, we will be setting the position of the bulb
+  this.bulb.position.set(0, 3.8, 0);
+
+  // setting the bulb with point, so we can on and of bulb 
+  this.bulbLight = new THREE.PointLight(0xffffcc, 0, 7);
+  // Setting the position of the bulb light(Point Light)
+  this.bulbLight.position.set(0, 3.8, 0);
+
+  // Here we will be grouping itw
+  const group = new THREE.Group();
+  // adding the bulb to the room
+  group.add(this.bulb);
+  // adding the light of the  bulb
+  group.add(this.bulbLight);
+  // adding the group
+  this.scene.add(group);
+
+
+}
+
+
 ////////////////////////////////////////////////////////
 // Here we will be creating the player as an physical object
   _createRoomPlayer() {
@@ -174,6 +225,86 @@ _addKeyboardListenersInput() {
   window.addEventListener('keydown', e => this.keys[e.code] = true); // selecting the mark down the key
   window.addEventListener('keyup', e => this.keys[e.code] = false);  // selecting the mark up the key
 }
+
+
+
+
+
+
+
+
+// Here we will be setting up shower for the home 
+_createShowerRoom() {
+  //  Creating a material that  is metallic-looking , which shows metal part of the shower/
+  const material = new THREE.MeshStandardMaterial({ color: 0x888888, metalness: 0.6, roughness: 0.3 });
+
+// Reference - I have used google and other tools to get the bathroom equipment into the room.
+
+
+// I have divided the code into different sections for the bathroom shower
+// section one - Pipe, arm and head of the shower
+  const pipe_Shower = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6), material);
+  // Here, we will be setting off the psoition of the shower 
+  pipe_Shower.position.set(-8, 2.3, -6.5); // left-back corner, wall-mounted
+
+
+// Creating the pipe for the shower, using the CylinderGeometry which will be build cylinde shape shower
+  const arm_shower = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5), material);
+  // Setting out the position of the arm 
+  arm_shower.position.set(-7.75, 3.1, -6.5);
+  arm_shower.rotation.z = Math.PI / 2;
+
+// Creating the head of the pipe
+// I have used the shape using the cyclinder 
+  const head_Shower= new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 16), material);
+// setting up the position of the head 
+  head_Shower.position.set(-7.5, 3.1, -6.5);
+
+  // Section two - Water
+  // Here, i will be creating the variable for the water, to show the water, it will be in cylinder shape.
+  const water_Shower = new THREE.Mesh(
+    // setting up the CylinderGeometry shape 
+    new THREE.CylinderGeometry(0.03, 0.03, 1),
+    // setting up the colour of the water and setting up to the transparent
+    new THREE.MeshBasicMaterial({ color: 0x00aaff, transparent: true, opacity: 0.5 })
+  );
+  // Setting up the position of the water 
+  water_Shower.position.set(-7.5, 2.55, -6.5);
+  // Setting up the visiblity of the water, at the moment it is set up to the false.
+  // It will be on - when inputing the interaction, and connecting to the sensors.
+  water_Shower.visible = false;
+  
+
+// section Three - Tub
+// Here, we will be using the textureloader to get the texture to the bath on the bathroom
+  const textureLoader = new THREE.TextureLoader();
+  // we have  used the texture which is based on the tiles, it is retrived from ambientCG
+  const tubTexture = textureLoader.load('/static/textures/Bathroom/Tiles132A_1K-JPG_Color.jpg'); // replace with your own
+  
+// Creating the tub
+  const tub_Shower = new THREE.Mesh(
+// Setting up the box geometry shape
+  new THREE.BoxGeometry(5, 1, 1),
+// Applying the colour
+  new THREE.MeshStandardMaterial({
+    map: tubTexture,
+    roughness: 0.4,
+    metalness: 0.1
+  })
+);
+// Setting up the position of the tub
+tub_Shower.position.set(-6, 0.5, -6.5);
+
+// Here, we will be adding the shower to the three scene
+  const shower = new THREE.Group();
+  // addding all of the sections into the bathroom
+  shower.add(pipe_Shower, arm_shower, head_Shower, water_Shower, tub_Shower);
+  // Grouping
+  this.shower = { group: shower, water_Shower };
+  // adding the shower to the scene
+  this.scene.add(shower);
+}
+
 
 
 
