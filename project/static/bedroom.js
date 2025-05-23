@@ -17,7 +17,7 @@ export class BedroomHouse {
     // Creating a new three.js scene for the experience for player
     this.scene = new THREE.Scene();
     // Setting up the background colour for the scene, it will be dark background 
-    this.scene.background = new THREE.Color(0x181818);
+    this.scene.background = new THREE.Color(0x1a1a1a);
  
 
     // Setting up the camera for the player, on 75 fov, and depending width and height 
@@ -57,10 +57,12 @@ export class BedroomHouse {
     this._RoomSwitching();
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
     this._setupSwitchToMainMenu();
-
-  // Here we writing down the method which helps in creating the ceiling light
-     this._addCeilingRingLight();
+ // Here we writing down the method which helps in creating the ceiling light
+     this._addCeilingRingLightRoom();
+  // Here we writing down the method which helps making the matress at the room
+  this._addMattressRoom(); 
   // Here we writing down the method which helps in creating the TV screen
+  this._addTVScreenRoom();
    
 
     
@@ -98,7 +100,7 @@ export class BedroomHouse {
     
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(width, depth),
-      new THREE.MeshStandardMaterial({ color: 0x888888 })
+      new THREE.MeshStandardMaterial({ color: 0xb0c4de })
     );
 
     // Rotate the floor to lay down
@@ -119,7 +121,7 @@ export class BedroomHouse {
 
 
    // setting out the wall material 
-    const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x555555 });
+    const wallMaterial = new THREE.MeshStandardMaterial({ color: 0x999999 });
 
     // Wall + Physics helper
     // Here, we create the variable create the wall
@@ -180,6 +182,29 @@ _addKeyboardListenersInput() {
   window.addEventListener('keyup', e => this.keys[e.code] = false);  // selecting the mark up the key
 }
 
+// Here, we will be creating a ring light inside the beed room 
+ _addCeilingRingLightRoom() {
+  // radius of the ring light
+  const radius = 6;
+  // Here we will be setting the shape of the ring 
+  const ring_light = new THREE.Mesh(
+    new THREE.RingGeometry(radius - 0.1, radius + 0.1, 128),
+    // Setting the material of the light 
+    new THREE.MeshBasicMaterial({
+      // sigghtly blue
+      color: 0x00ffff,
+      side: THREE.DoubleSide,
+    
+      transparent: true,
+      opacity: 0.7
+    })
+  );
+  ring_light.rotation.x = -Math.PI / 2;
+  ring_light.position.set(0, 3.7, 0); // near ceiling
+// adding the ring to the scene 
+  this.scene.add(ring_light);
+  this.ceilingRing = ring_light;
+}
 
 
 // Here, we will be setting off the movement of the player.
@@ -232,7 +257,8 @@ _RoomSwitching() {
       console.error(`Error`);
     }
   };
- 
+
+
   //  Here we will be defining the variable, and getting the element which we have set in the html file 
   const bathroomButton = document.getElementById('enter-bathroom-button');
   // if bathroomBtu
@@ -251,7 +277,41 @@ _RoomSwitching() {
   }
 }
 
+// Here, we will be making the mattress
+  _addMattressRoom() {
+    // setting out the mattress
+  const mattress_Room = new THREE.Mesh(
+    // Making the shape of the mattress
+    new THREE.BoxGeometry(4, 1, 2),
+    /// Setting the material of the mattress
+    new THREE.MeshStandardMaterial({ color: 0x8B4513 })
+  );
+  // Setting the position of the mattress
+  mattress_Room.position.set(-6, 0.15, 2); // slightly above floor level
+  // addingf t
+  this.scene.add(mattress_Room);
+}
 
+// Here we will be adding tv screen to the wall
+ _addTVScreenRoom() {
+  // Setting out the tgv geometry 
+  const tvGeometry = new THREE.BoxGeometry(6, 3.5, 0.1);
+  // Setting the materiak of the tv 
+  const tvMaterial = new THREE.MeshStandardMaterial({
+    color: 0x111111,
+    emissive: 0x000000,
+    roughness: 0.5,
+    metalness: 0.8
+  });
+
+  // Combining the shape and the material
+  const tvScreenRoom = new THREE.Mesh(tvGeometry, tvMaterial)
+  tvScreenRoom.position.set(0, 2, -8.9); 
+
+  // adding the tv screeen to scene
+  this.scene.add(tvScreenRoom);
+  this.tvScreenRoom = tvScreenRoom;
+}
 
 // Here, we will be creating an method inside the class, so when the user is in room, they can go back to the main menu page
 _setupSwitchToMainMenu() {

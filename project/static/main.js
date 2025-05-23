@@ -21,7 +21,6 @@ import { BathroomHouse } from '/static/bathroom.js';
 import { BedroomHouse } from '/static/bedroom.js';
 
 
-
 // Setting up the main ThreejsSceneManager
 // ThreejsSceneManager will manage everything in the scene, such as scene, camera, ground extra
 class ThreejsSceneManager {
@@ -171,7 +170,7 @@ class ThreejsSceneManager {
     });
 
 
-    // reseting all of the events in the scene 
+    // Reseting all of the events in the scene 
     document.getElementById('reset-button')?.addEventListener('click', () => {
       resetEffectsCity(this.HouseScene); 
     });
@@ -192,10 +191,10 @@ class ThreejsSceneManager {
   });
 }
 // Get the button element
- const BathroomButton = document.getElementById('enter-bathroom-button');
-    if (BathroomButton) {
+ const bathroomBtn = document.getElementById('enter-bathroom-button');
+    if (bathroomBtn) {
       // Set up click event listener
-      BathroomButton.addEventListener('click', () => {
+      bathroomBtn.addEventListener('click', () => {
         const canvas = document.getElementById('three-canvas');
         // Get container for Bathroom experience
         const container = document.getElementById('bathroom-container');
@@ -210,34 +209,36 @@ class ThreejsSceneManager {
         }
       });
     }
-    // Get the button element
+    
+// Get the button element
   const bedroomButton = document.getElementById('enter-bedroom-button');
 if (bedroomButton) {
    // Set up click event listener
   bedroomButton.addEventListener('click', () => {
     const canvas = document.getElementById('three-canvas');
-    // Get container for Bedroom House
+     // Get container for Bedroom
     const container = document.getElementById('bedroom-container');
-     // Hide the main canvas
+        // Hide the main canvas
     if (canvas) canvas.style.display = 'none';
     if (container) {
       container.style.display = 'block';
-       // Show the Bedroom container
+         // Show the Bedroom container
       new BedroomHouse(container);
     } else {
-      console.error('Error');
+      console.error('error');
     }
   });
 }
 
 
-  }
 
-
-
+  
 
 
   
+
+
+  }
 
 
 
@@ -275,9 +276,9 @@ if (bedroomButton) {
       
       camera.position.lerpVectors(startingPosition, maintargetPositions, t);// move camera based on the time target position
 
-       // change the camera’s look direction based on the target 
+       // change the cameraâ€™s look direction based on the target 
       camera.lookAt(startLooking.lerp(targetLookAt, t));
-      // Here, we just using the if statment in saying if animation isn’t finished yet, run this function again
+      // Here, we just using the if statment in saying if animation isnâ€™t finished yet, run this function again
       if (t < 1) requestAnimationFrame(animateZoom);
     };
      // Start the animatiomZoom
@@ -304,7 +305,7 @@ if (bedroomButton) {
         this.planetMainMenuScene.getControls().update(); // Update the controls 
         this.renderer.render(this.planetMainMenuScene.getScene(), this.planetMainMenuScene.getCamera());
 
-        // Draw the planet scene using its camera — this makes the 3D image
+        // Draw the planet scene using its camera â€” this makes the 3D image
       } else {
         
         this.cityControls360.update();
