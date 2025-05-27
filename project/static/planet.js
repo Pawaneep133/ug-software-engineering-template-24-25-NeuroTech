@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 // importing the audio  from the audioRoom.js
-import { AudioManagerRoom } from './audioMenu.js';
+
 
 
 // This is will be main menu scene
@@ -15,7 +15,7 @@ import { AudioManagerRoom } from './audioMenu.js';
 
 export class planetMainMenuScene {
     constructor(renderer) {
-    const audio = new AudioManagerRoom();
+  
    
 
         this.renderer = renderer; // rendering 

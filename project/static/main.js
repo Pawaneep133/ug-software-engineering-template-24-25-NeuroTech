@@ -21,6 +21,10 @@ import { BathroomHouse } from '/static/bathroom.js';
 import { BedroomHouse } from '/static/bedroom.js';
 // importing the audio  from the audioRoom.js
 import { audio } from './audioRoom.js';
+// importing the porch file  from the PorchRoom.js
+import { PorchRoom } from '/static/porch.js';
+
+
 
 
 
@@ -164,6 +168,16 @@ class ThreejsSceneManager {
     });
 
 
+  // Here, we will be setting for the Starting page  to the planet(Introduction page)page
+  
+    document.getElementById('start-button')?.addEventListener('click', () => {
+    // Here, we will be hidig the start-container, using none 
+   document.getElementById('start-container').style.display = 'none'; 
+   // going to the planet-controls
+   document.getElementById('planet-controls').style.display = 'block'; 
+});
+
+
 
    // Back to 2 second page
     document.getElementById('zoom-to-planet-button')?.addEventListener('click', () => { // when click on button
@@ -238,6 +252,27 @@ if (bedroomButton) {
     }
   });
 }
+
+// Get the button element
+const porchButton = document.getElementById('enter-porch-button');
+if (porchButton) {
+  // Set up click event listener
+  porchButton.addEventListener('click', () => {
+    const canvas = document.getElementById('three-canvas');
+    const container = document.getElementById('porch-container');
+    
+    if (canvas) canvas.style.display = 'none';
+    if (container) {
+      container.style.display = 'block';
+      // Show the Bedroom container
+      new PorchRoom(container); 
+    } else {
+      console.error('error');
+    }
+  });
+}
+
+
 
 
 

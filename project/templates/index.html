@@ -29,18 +29,77 @@
 
     <!--setting up the three-canvas   -->
   <canvas id="three-canvas"></canvas>
+
+<!-- Here we will be creating the container Container for Porch -->
+<div id="porch-container" style="width: 100vw; height: 100vh; display: none;"></div>
+
+
+
+
+
+   <!--container for the livingroom  -->
+
+   <!-- This will be the first page of the house-->
+    <!-- we have container for the first page, where the game will be starting and page will be presented -->
+   <!-- we have set below the colour, and position, this was done in this index due to decreasing the complexity of the project -->
+<div id="start-container" 
+style="position: fixed; 
+inset: 0; 
+background: #0b0b0b;
+color: #06d3b8; 
+display: flex; 
+flex-direction: column; 
+align-items: center; 
+justify-content: center; 
+z-index: 9999;">
+
+<!--  Here we will be writing the h1 for the scene(First page )-->
+  <h1>Welcome to Ben SmartHouse</h1>
+  <p>Begin your journey with NeuroTech to help Ben manage his smart home efficiently!</p>
+  <!-- Here, i have set up the First page style, this is done to reduce the complexity for style css-->
+   <!-- we have decided to input style here for the first page in order to change, add more efficently-->
+  <button id="start-button" style="padding: 12px 24px; 
+  font-size: 1.2em; 
+  background: #ff0;
+   border: none; 
+   border-radius: 8px; 
+   cursor: pointer;">▶ Start</button>
+</div>
+
+
   <!--container for the livingroom  -->
   <div id="livingroom-container" style="width: 100vw; height: 100vh; display: none;"></div>
+  <div class="game-screen" id="livingroom-challenge">
+    <h2>🛋️ Living Room Challenge</h2>
+    <p>The lights are on and no one is home. Let's turn them off.</p>
+    <button id="livingroom-complete-button">✅ Lights Off</button>
+  </div>
+</div>
    <!--container for the bathroom  -->
   <div id="bathroom-container" style="display: none; width: 100vw; height: 100vh;"></div>
+  <div class="game-screen" id="bathroom-challenge">
+    <h2>🛁 Bathroom Challenge</h2>
+    <p>Ben left the bathroom light on. Help him turn it off!</p>
+    <button id="bathroom-complete-button">✅ Light Turned Off</button>
+  </div>
+</div>
 <!-- Conatiner for bedroom -->
 <div id="bedroom-container" style="display: none; width: 100vw; height: 100vh;"></div>
+<div class="game-screen" id="bedroom-challenge">
+    <h2>🛏️ Bedroom Challenge</h2>
+    <p>Ben forgot the lamp on in his room. Save energy!</p>
+    <button id="bedroom-complete-button">✅ Fixed</button>
+  </div>
+</div>
+
+
   
     
 <!-- Bedroom Container  for the neuroTech-->
 <!-- This is for the intial page which will be shown to the user -->
 <!-- I have written down a story line for the ben, which will be shown to the user about the give  -->
   <div id="ui">
+    
 
 <div id="planet-controls">
   <h1>Meet Ben</h1>
@@ -71,7 +130,7 @@
     <button id="enter-bathroom-button">Enter Bathroom</button> <!-- Bedroom button -->
     <button id="enter-livingroom-button">Enter Living Room</button><!-- Bedroom button -->
     <button id="enter-bedroom-button">Enter Bedroom</button> <!-- Bedroom button -->
-    <button id="Toggle-button">Toggle Lights</button> <!-- Bedroom button -->
+    <button id="enter-porch-button">Enter Porch</button> <!-- Porch button -->
     <button id="zoom-to-planet-button">Back to Main Menu</button><!-- Bedroom button -->
   </div>
 </div>
