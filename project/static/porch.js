@@ -57,8 +57,10 @@ export class PorchRoom {
     this._RoomSwitching();
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
     this._setupSwitchToMainMenu();
-    // adding the shower to the room
-   
+    // Adding porch lamp to the screen, Three.js
+      this.__creatingPorchLamp(); 
+    // This function is used for syncing the data from the sensors to turn the light on, when pir detect someone
+     this._syncPorchLampSensorHouse();
      this._addingDoorRoom(); 
     // Starting the rendering loop 
     this._RenderLoop();
@@ -163,6 +165,96 @@ export class PorchRoom {
     addingWall(width, 0.2, depth, 0, height, 0);
   }
   
+// Here, wew will be porch lamp which will be showing the colour yellow whenever the user come and do something
+// Porch lamp setup
+__creatingPorchLamp() {
+  // creating the SphereGeometry
+  this.bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.2, 16, 16),
+    // creating the material 
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0x000000,
+      emissiveIntensity: 1.2
+    })
+  );
+  // Setting up the position of the bulb
+  this.bulb.position.set(-2, 0.9, -4);
+
+  // Setting the bulb light
+  this.bulbLight = new THREE.PointLight(0xffff00, 0, 6); 
+  // Setting up the bulblight position
+  this.bulbLight.position.copy(this.bulb.position);
+
+
+  // Here, we will be creating the pole for the mesh
+  const pole = new THREE.Mesh(
+    // Setting up the actual position 
+    new THREE.CylinderGeometry(0.04, 0.04, 0.8, 12),
+    // setting up the mesh material
+    new THREE.MeshStandardMaterial({ color: 0x333333 })
+  );
+  // setting up position for the pole
+  pole.position.set(-2, 0.5, -4);
+
+  // Here, we will be group all of the items
+  const group = new THREE.Group();
+  group.add(this.bulb, this.bulbLight, pole);
+  // adding all of the items into one group
+  this.scene.add(group);
+}
+
+
+// Here, we will be setting up a function, help us in getting the data and set to the lamp
+// Wheneeve someone stand front of pir sensor, the light will be on(usually yellow colour)
+// I have used varies tools, such as google and external tools in setting up this function. 
+_syncPorchLampSensorHouse() {
+  // creating a variable, which will be listening the mqttt messages
+  const socket = io();
+  // a variable to stored timout, help us turning the light off 
+  let timeout = null;
+// Here, i have used google and stack overflow
+// Reference - stack overflow 
+
+
+// Here the message will be listen up
+  socket.on('mqtt_message', (data) => {
+    try {
+      // converting these messages into the objects, so javascript can understand 
+      const parsed = JSON.parse(data.message);
+
+      // Here, i have used external tools to set up, as this was first sensor which need to be connected 
+      // This if statment checks if message is from living room or the front room or whether it is the actual pir sensor
+      if ((parsed.room === 'front' || parsed.room === 'living') && parsed.component === 'pir') {
+        // if it is turn into the 1 
+        const motion = parsed.value === 1;
+
+        // if the motion is detected, it will be appear yellow
+        this.bulb.material.emissive.setHex(motion ? 0xffff00 : 0x000000); 
+        this.bulbLight.intensity = motion ? 0.9 : 0;
+
+        // This was used mainly if the previous things is running 
+        // if previous timer is running then clear, if not 
+        if (timeout) clearTimeout(timeout);
+        // set the timer 
+        if (motion) {
+          timeout = setTimeout(() => {
+            // setting out the material 
+            this.bulb.material.emissive.setHex(0x000000);
+            // setting out the intensity
+            this.bulbLight.intensity = 0;
+            // and number of seconds which need to be on
+          }, 5000);
+        }
+      }
+      // if there is any problem, a error message will be shown
+    } catch (err) {
+      console.error('Error', err);
+    }
+  });
+}
+
+
 
 // Here, i will be creating the porch of the house
 _addingDoorRoom() {

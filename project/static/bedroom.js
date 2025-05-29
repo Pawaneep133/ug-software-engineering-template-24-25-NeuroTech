@@ -62,7 +62,10 @@ export class BedroomHouse {
   // Here we writing down the method which helps making the matress at the room
   this._addMattressRoom(); 
   // Here we writing down the method which helps in creating the TV screen
-  this._addTVScreenRoom();
+  this._addingTVScreenRoom();
+  // Syncing method to get the bedroom button working
+  this._syncTVWithBedroomButton();
+
    
 
     
@@ -293,7 +296,7 @@ _RoomSwitching() {
 }
 
 // Here we will be adding tv screen to the wall
- _addTVScreenRoom() {
+ _addingTVScreenRoom() {
   // Setting out the tgv geometry 
   const tvGeometry = new THREE.BoxGeometry(6, 3.5, 0.1);
   // Setting the materiak of the tv 
@@ -312,6 +315,47 @@ _RoomSwitching() {
   this.scene.add(tvScreenRoom);
   this.tvScreenRoom = tvScreenRoom;
 }
+
+// Here, we will be collecting the data from the sensor 
+// Turning tv on screen when button is pressed down 
+// Reference - Google, i have used external tools as well in setting up this sync function
+_syncTVWithBedroomButton() {
+  // Here we will be setting up socket, which will be conntecting to mqtt and getting the data 
+  const socket = io(); 
+  // Setting out  the timehouse
+  let timeout = null;
+ // Here the message will be listen up
+  socket.on('mqtt', (data) => {
+    try {
+       // converting these messages into the objects, so javascript can understand 
+      const parsed = JSON.parse(data.message);
+
+      // Here, we will be setting up the if statment, matching up the assigment message.
+      // Once this matches is done 
+      if (
+        parsed.house === 'middle' &&
+        parsed.room === 'bedroom' &&
+        parsed.component === 'button' &&
+        parsed.value === -1
+      ) {
+        if (!this.tvScreenRoom) return;
+
+        // A screen will be turning on with the blulish colour 
+        this.tvScreenRoom.material.emissive.setHex(0x2222ff);
+
+        // Here with the timout, after 8 second, it will be going to normal state
+        if (timeout) clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          this.tvScreenRoom.material.emissive.setHex(0x000000);
+        }, 8000);
+      }
+    } catch (err) {
+       // if there is any problem, a error message will be shown
+      console.warn('error:', err);
+    }
+  });
+}
+
 
 // Here, we will be creating an method inside the class, so when the user is in room, they can go back to the main menu page
 _setupSwitchToMainMenu() {

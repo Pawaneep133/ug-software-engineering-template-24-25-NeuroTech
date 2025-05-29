@@ -58,9 +58,13 @@ export class BathroomHouse {
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
     this._setupSwitchToMainMenu();
     // adding the shower to the room
-    this._createShowerRoom();
-    // adding bathroom light to the actual room
+   this._creatingShower_Room();
+   // Adding this method for the sync shower button
+  this._syncShowerWaterWithButtonHouse();
+  // adding the bathroom light
      this._addingBathroomLight(); 
+  // a sync bathroom light with button, so we can on and off the light
+     this._syncBathroomLightWithButton();
     // Starting the rendering loop 
     this._RenderLoop();
 
@@ -199,6 +203,43 @@ _addingBathroomLight() {
 
 }
 
+// Here, we will be setting up a function, help us in getting the data and set to the light
+// it will be used in turning the light on ad off
+// I have used various tools, such as google and external tools in setting up this function. 
+// settig out the function
+_syncBathroomLightWithButton() {
+    // creating a variable, which will be listening the mqttt messages
+  const socket = io();
+   // a variable to stored timout
+  let timeout = null;
+ 
+  // Here the message will be listen up
+  socket.on('mqtt_message', (data) => {
+    try {
+       // converting these messages into the objects, so javascript can understand 
+      const parsed = JSON.parse(data.message);
+
+     // Check for bathroom button press
+      if (parsed.room === 'bathroom' && parsed.component === 'button' && parsed.value === -1) {
+        // Turn ON the bulb
+        this.bulb.material.emissive.setHex(0xffffcc);  // warm yellow glow
+        this.bulbLight.intensity = 1;
+
+         // This was used mainly if the previous things is running 
+        // if previous timer is running then clear, if not 
+        if (timeout) clearTimeout(timeout);
+        timeout = setTimeout(() => {  // set the timer
+          this.bulb.material.emissive.setHex(0x000000);  // off
+          this.bulbLight.intensity = 0; 
+        }, 6000); // setting out the intensity and the number of second 
+      }
+    } catch (err) {
+      console.error('Error:', err);
+    }
+  });
+}
+
+
 
 ////////////////////////////////////////////////////////
 // Here we will be creating the player as an physical object
@@ -229,82 +270,100 @@ _addKeyboardListenersInput() {
 
 
 
-
-
-
-
 // Here we will be setting up shower for the home 
-_createShowerRoom() {
-  //  Creating a material that  is metallic-looking , which shows metal part of the shower/
+_creatingShower_Room() {
+   //  Creating a material that  is metallic-looking , which shows metal part of the shower/
   const material = new THREE.MeshStandardMaterial({ color: 0x888888, metalness: 0.6, roughness: 0.3 });
-
-// Reference - I have used google and other tools to get the bathroom equipment into the room.
-
 
 // I have divided the code into different sections for the bathroom shower
 // section one - Pipe, arm and head of the shower
   const pipe_Shower = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.6), material);
-  // Here, we will be setting off the psoition of the shower 
-  pipe_Shower.position.set(-8, 2.3, -6.5); // left-back corner, wall-mounted
+    // Here, we will be setting off the postion of the shower 
+  pipe_Shower.position.set(-8, 2.3, -6.5);
 
-
-// Creating the pipe for the shower, using the CylinderGeometry which will be build cylinde shape shower
+  // Creating the pipe for the shower, using the CylinderGeometry which will be build cylinde shape shower
   const arm_shower = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.5), material);
-  // Setting out the position of the arm 
+    // Setting out the position of the arm 
   arm_shower.position.set(-7.75, 3.1, -6.5);
   arm_shower.rotation.z = Math.PI / 2;
 
-// Creating the head of the pipe
-// I have used the shape using the cyclinder 
-  const head_Shower= new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 16), material);
-// setting up the position of the head 
+  // Head
+  const head_Shower = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 16), material);
   head_Shower.position.set(-7.5, 3.1, -6.5);
 
-  // Section two - Water
-  // Here, i will be creating the variable for the water, to show the water, it will be in cylinder shape.
+// Section two - Water
   const water_Shower = new THREE.Mesh(
-    // setting up the CylinderGeometry shape 
+     // Here, i will be creating the variable for the water, to show the water, it will be in cylinder shape.
     new THREE.CylinderGeometry(0.03, 0.03, 1),
     // setting up the colour of the water and setting up to the transparent
     new THREE.MeshBasicMaterial({ color: 0x00aaff, transparent: true, opacity: 0.5 })
   );
-  // Setting up the position of the water 
+   // Setting up the position of the water 
   water_Shower.position.set(-7.5, 2.55, -6.5);
   // Setting up the visiblity of the water, at the moment it is set up to the false.
   // It will be on - when inputing the interaction, and connecting to the sensors.
   water_Shower.visible = false;
-  
+
+  // Save reference to use in sync method
+  this.water_Shower = water_Shower;
 
 // section Three - Tub
 // Here, we will be using the textureloader to get the texture to the bath on the bathroom
   const textureLoader = new THREE.TextureLoader();
   // we have  used the texture which is based on the tiles, it is retrived from ambientCG
-  const tubTexture = textureLoader.load('/static/textures/Bathroom/Tiles132A_1K-JPG_Color.jpg'); // replace with your own
-  
-// Creating the tub
+  const tubTexture = textureLoader.load('/static/textures/Bathroom/Tiles132A_1K-JPG_Color.jpg');
+  // Creating the tub
   const tub_Shower = new THREE.Mesh(
-// Setting up the box geometry shape
-  new THREE.BoxGeometry(5, 1, 1),
-// Applying the colour
-  new THREE.MeshStandardMaterial({
-    map: tubTexture,
-    roughness: 0.4,
-    metalness: 0.1
-  })
-);
-// Setting up the position of the tub
-tub_Shower.position.set(-6, 0.5, -6.5);
+    // Setting up the box geometry shape
+    new THREE.BoxGeometry(5, 1, 1),
+    // Applying the colour
+    new THREE.MeshStandardMaterial({ map: tubTexture, roughness: 0.4, metalness: 0.1 })
+  );
+  // Setting up the position of the tub
+  tub_Shower.position.set(-7.5, 0.5, -6.5);
 
-// Here, we will be adding the shower to the three scene
-  const shower = new THREE.Group();
-  // addding all of the sections into the bathroom
-  shower.add(pipe_Shower, arm_shower, head_Shower, water_Shower, tub_Shower);
-  // Grouping
-  this.shower = { group: shower, water_Shower };
-  // adding the shower to the scene
-  this.scene.add(shower);
+  // Group and add to scene
+  const group = new THREE.Group();
+  group.add(pipe_Shower, arm_shower, head_Shower, water_Shower, tub_Shower);
+  // adding in to the scene
+  this.scene.add(group);
 }
 
+
+
+// Here, we will be setting up a function, help us in getting the data and on the water into shower
+// it will be used in turning the light on ad off
+// I have used various tools, such as google and external tools in setting up this function. 
+
+// Here, i have set up the function
+_syncShowerWaterWithButtonHouse() {
+    // creating a variable, which will be listening the mqttt messages
+  const socket = io();
+    // a variable to stored timout
+  let timeout = null;
+// Here the message will be listen up
+  socket.on('mqtt_message', (data) => {
+    try {
+      // converting these messages into the objects, so javascript can understand 
+      const parsed = JSON.parse(data.message);
+     // checking the conditon 
+      if (parsed.room === 'bathroom' && parsed.component === 'button' && parsed.value === -1) {
+        // if it is turn 
+        if (!this.water_Shower) return;
+      // Turn the water_shower turn 
+        this.water_Shower.visible = true;
+
+        // Auto turn OFF after 5 seconds
+        if (timeout) clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          this.water_Shower.visible = false;
+        }, 5000); // setting out the intensity and the number of second 
+      }  // setting the error 
+    } catch (err) {
+      console.error('Failed:', err);
+    }
+  });
+}
 
 
 
@@ -326,6 +385,7 @@ _PlayerhandleMovement() {
 // Moving right "D"
   if (this.keys['KeyD']) vel.x += speed;
 }
+
 // Here we will be defining the room switching method, to help room switch. 
 _RoomSwitching() {
   // Refeence that the main canvas will be  render.

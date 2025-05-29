@@ -56,6 +56,20 @@ export class LivingRoomHouse {
     this._RoomSwitching();
     // Adding BackToMainMenu to make sure player able to travel back to main menu page 
     this._setupSwitchToMainMenu();
+    // adding tv screen room Method
+   this._addingTVScreenRoom();
+   
+   this._syncDiscoLightSensor();
+   this._syncTVWithMotion()
+
+   // Adding a method Disco Light
+   this._createLivingroomDiscoLight();
+   // Adding speaker to scene 
+   this._createLivingroomSpeaker();
+
+   this._syncSpeakerWithMotionLivingRoom();
+   this._syncingTVSensorLivingroom();
+
 
 
     
@@ -170,6 +184,56 @@ export class LivingRoomHouse {
 
 
 
+// Here, we will be creating speaker in the living room
+// Setting up the function
+_createLivingroomSpeaker() {
+  // setting up the speaker
+  const speaker = new THREE.Mesh(
+    // creating the shape
+    new THREE.BoxGeometry(0.5, 1, 0.5),
+    // setting up the material on speaker
+    new THREE.MeshStandardMaterial({ color: 0x333333, emissive: 0x000000 })
+  );
+  // setting up the speaker position
+  speaker.position.set(2, 1, -7); 
+  // adding the speaker to the scene
+  this.scene.add(speaker);
+  this.livingSpeaker = speaker;
+}
+
+// Here, we will be setting up a function, help us in getting the data and set the speaker in colourfull mode
+// I have used various tools, such as google and external tools in setting up this function. 
+// settig out the function
+_syncSpeakerWithMotionLivingRoom() {
+    // creating a variable, which will be listening the mqttt messages
+  const socket = io();
+    // a variable to store timout
+  let timeout = null;
+// Here the message will be listen 
+  socket.on('mqtt_message', (data) => {
+    try {
+       // converting these messages into the objects, so javascript can understand
+      const parsed = JSON.parse(data.message);
+
+      // if living room pir is on 1
+      if (parsed.room === 'living' && parsed.component === 'pir' && parsed.value === 1) {
+        // a glowing purple colour will be shown
+        this.livingSpeaker.material.emissive.setHex(0xff00ff); 
+        // setting out timeout, so light will be on for some time 
+        if (timeout) clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          this.livingSpeaker.material.emissive.setHex(0x000000);
+        }, 5000);
+      }
+    } catch (err) {  // setting error if problem 
+      console.error('Speaker:', err);
+    }
+  });
+}
+
+
+
+
 // Reference - Google 
 // I have obtained this code from google website, stack overflow
 _addKeyboardListenersInput() {
@@ -177,6 +241,208 @@ _addKeyboardListenersInput() {
   window.addEventListener('keyup', e => this.keys[e.code] = false);  // selecting the mark up the key
 }
 
+// Here, we will be creating the livingroom led(disco light)
+_createLivingroomDiscoLight() {
+  // creating the SphereGeometry, setting up all colour of the disco light
+  this.livingLed = new THREE.Mesh(
+    new THREE.SphereGeometry(0.25, 16, 16),
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      
+    })
+  );
+
+  // Set position near the ceiling
+  this.livingLed.position.set(0, 3.8, 0);
+
+  // Light from the bulb (initially off)
+  this.livingLedLight = new THREE.PointLight(0xffffff, 0, 8);
+  this.livingLedLight.position.copy(this.livingLed.position);
+
+  // Group them together
+  const group = new THREE.Group();
+  group.add(this.livingLed, this.livingLedLight);
+
+  // Add to scene
+  this.scene.add(group);
+}
+
+
+
+// Here, we will be creating tv, which will be displaying the text of tempature and humanity
+
+// Making a function 
+_addingTVScreenRoom() {
+  // Setting out the shape of the tv
+  const tvGeometry = new THREE.BoxGeometry(6, 3.5, 0.1); 
+
+  // Here we will be creating canvas into tv which will be showing the data 
+  const canvas = document.createElement('canvas');
+  // Setting up the width
+  canvas.width = 512;
+  // setting up the height
+  canvas.height = 256;
+  const context = canvas.getContext('2d');
+
+  // Here we will be setting up intial colour
+  context.fillStyle = '#000000';
+  // filling into the canvas
+  context.fillRect(0, 0, canvas.width, canvas.height);
+ // setting up fillstyle
+  context.fillStyle = '#ffffff';
+  // setting up the font
+  context.font = '28px Arial';
+  // filing a text, where we will be getting data 
+  context.fillText('Waiting for data.', 50, 130);
+  
+  // setting up the texture
+  const texture = new THREE.CanvasTexture(canvas);
+
+  const tvMaterial = new THREE.MeshStandardMaterial({
+    map: texture,
+    emissive: 0x000000,
+    roughness: 0.5,
+    metalness: 0.8
+  });
+
+  // Here we will be creating the tv screen
+  const tvScreen = new THREE.Mesh(tvGeometry, tvMaterial);
+  // setting up the position
+  tvScreen.position.set(0, 2, -8.9);
+ // adding into scene
+  this.scene.add(tvScreen);
+
+  // Store for later updates
+  this.tvScreenRoom = tvScreen;
+  this.tvCanvas = canvas;
+  this.tvContext_Livinngroom = context;
+  this.tvTexture = texture;
+}
+
+// setting out the function
+_syncingTVSensorLivingroom() {
+   // creating a variable, which will be listening the mqttt messages
+  const socket = io();
+
+  socket.on('mqtt_message', (data) => {
+    try {
+         // converting these messages into the objects, so javascript can understand 
+      const parsed = JSON.parse(data.message);
+
+      // Show temp and humidity from sensing room
+      if (parsed.room === 'sensing' && ['temp', 'humidity'].includes(parsed.component)) {
+        const label = parsed.component.toUpperCase();
+        const value = parsed.value;
+  /// Reference - Google
+        this.tvContext_Livinngroom.fillStyle = '#000000'; // setting up fill style 
+        this.tvContext_Livinngroom.fillRect(0, 0, this.tvCanvas.width, this.tvCanvas.height);
+        this.tvContext_Livinngroom.fillStyle = '#00ffcc';
+        this.tvContext_Livinngroom.font = '30px Arial';  // setting out the arial 
+        this.tvContext_Livinngroom.fillText(`${label}: ${value}`, 60, 130);
+        // Tv texture update true 
+        this.tvTexture.needsUpdate = true;
+      }
+    } catch (err) { // If there is problem, a error will be shown 
+      console.error(' error:', err);
+    }
+  });
+}
+_syncDiscoLightSensor() {
+  //Connecting to the MQTT server using Socket.IO.
+  const socket = io();
+  // setting up disco interval
+  let disco_Interval = null;
+   // setting out the timout
+  let timeout = null;
+ // listening the mqtt message 
+  socket.on('mqtt_message', (data) => {
+    try {   // Convert into javascript  objects 
+      const parsed = JSON.parse(data.message);
+
+
+      // Here, we will be setting up the condition for the room 
+      // if room == living and pir == 1
+      if (parsed.room === 'living' && parsed.component === 'pir' && parsed.value === 1) {
+        // Starting disco light effect
+        clearInterval(disco_Interval);
+        clearTimeout(timeout);
+       
+
+        // This was used, in stoping beforehand light and creating light flashing
+        disco_Interval = setInterval(() => {
+          //  using random function to display the colour
+          const color = Math.floor(Math.random() * 0xffffff);
+          this.livingLed.material.emissive.setHex(color);
+          this.livingLedLight.color.setHex(color);
+          // intensity of the light 
+          this.livingLedLight.intensity = 30;
+        }, 300);
+   // Turn on light after sometime
+        timeout = setTimeout(() => {
+          clearInterval(disco_Interval);
+          this.livingLed.material.emissive.setHex(0x000000);
+          this.livingLedLight.intensity = 0;
+        }, 6000);
+      }
+    } catch (err) { // if there is problem, a error will be shownn
+      console.error('error:', err);
+    }
+  });
+}
+
+
+
+// Here we will be adding a function for the tv label which will be set into the tv
+_addingTVTextLabel() {
+  // Here, we will be loading the font
+  // Reference - Use of youtube video in setting out this font and this function
+  const loader = new THREE.FontLoader();
+  loader.load('/static/fonts/helvetiker_regular.typeface.json', (font) => {
+    // Creating text geomtry 
+    const textGeo = new THREE.TextGeometry('Waiting for data...', {
+      font: font, // setting up the font
+      size: 0.35,  // setting out the size
+      height: 0.05  // setting up the height 
+    });
+    // setting up text mat, which white 
+    const textMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+    // combining 
+    const textMesh = new THREE.Mesh(textGeo, textMat);
+    // setting out the position
+    textMesh.position.set(-2.5, 2.1, -8.7); 
+    // adding text mesh into scene
+    this.scene.add(textMesh);
+    // adding tv label
+    this.tvLabel = textMesh;
+    this.tvFont = font;  // storing the font 
+  });
+}
+
+_syncTVWithMotion() {
+  //Connecting to the MQTT server using Socket.IO.
+  const socket = io();
+  // setting out the timout
+  let timeout = null;
+ // listening the mqtt message 
+  socket.on('mqtt_message', (data) => {
+    try {
+      // Convert into javascript  objects 
+      const parsed = JSON.parse(data.message);
+      // setting out the condition, if pir is true 
+      if (parsed.room === 'living' && parsed.component === 'pir' && parsed.value === 1) {
+        // Turning the tv screen colour 
+        this.tvScreenRoom.material.emissive.setHex(0x2222ff);
+
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          this.tvScreenRoom.material.emissive.setHex(0x000000); // Turn OFF
+        }, 8000); // turning off 8 second later
+      }
+    } catch (err) { // if there is problem, a error will be shown
+      console.error('error:', err);
+    }
+  });
+}
 
 
 // Here, we will be setting off the movement of the player.
@@ -209,6 +475,52 @@ _addKeyboardListenersInput() {
 }
 
 
+
+_addLivingCurtain() {
+  const curtainGeometry = new THREE.PlaneGeometry(4, 3.5);
+  const curtainMaterial = new THREE.MeshStandardMaterial({
+    color: 0x993366, // pink/maroon shade
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.9
+  });
+
+  this.livingCurtain = new THREE.Mesh(curtainGeometry, curtainMaterial);
+  this.livingCurtain.position.set(-5, 2, -9.9); // Adjust near a wall/window
+  this.scene.add(this.livingCurtain);
+}_addLivingCurtain() {
+  const curtainGeometry = new THREE.PlaneGeometry(4, 3.5);
+  const curtainMaterial = new THREE.MeshStandardMaterial({
+    color: 0x993366, // pink/maroon shade
+    side: THREE.DoubleSide,
+    transparent: true,
+    opacity: 0.9
+  });
+
+  this.livingCurtain = new THREE.Mesh(curtainGeometry, curtainMaterial);
+  this.livingCurtain.position.set(-5, 2, -9.9); // Adjust near a wall/window
+  this.scene.add(this.livingCurtain);
+}
+_syncCurtainWithMotion() {
+  const socket = io();
+
+  socket.on('mqtt_message', (data) => {
+    try {
+      const parsed = JSON.parse(data.message);
+      
+      if (parsed.room === 'living' && parsed.component === 'pir' && parsed.value === 1) {
+        // Close curtains
+        this.livingCurtain.scale.x = 0.1; // Shrink to simulate closing
+      } else if (parsed.room === 'living' && parsed.component === 'pir' && parsed.value === 0) {
+        // Open curtains
+        this.livingCurtain.scale.x = 1; // Fully open
+      }
+
+    } catch (err) {
+      console.error('Curtain sync error:', err);
+    }
+  });
+}
 
 // Here, we will be setting off the movement of the player.
 _PlayerhandleMovement() {
@@ -260,6 +572,8 @@ _RoomSwitching() {
       console.error(`Error`);
     }
   };
+
+  
  
   //  Here we will be defining the variable, and getting the element which we have set in the html file 
   const bathroomButton = document.getElementById('enter-bathroom-button');

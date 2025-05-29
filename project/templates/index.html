@@ -27,11 +27,77 @@
 <body>
   
 
+
     <!--setting up the three-canvas   -->
   <canvas id="three-canvas"></canvas>
-
+<textarea id="messages" rows="10" cols="50" readonly></textarea>
 <!-- Here we will be creating the container Container for Porch -->
-<div id="porch-container" style="width: 100vw; height: 100vh; display: none;"></div>
+<!-- Porch container (Three.js will render into this) -->
+<div id="porch-container" style="width: 100vw; height: 100vh; display: none; position: relative;"></div>
+
+<!-- Making challenges for the house -->
+
+
+<!-- First instruction-->
+<div id="instruction-box">
+  
+<button id="start-porch-button">Enter Bathroom</button>
+  <span class="instruction-title">Challenge 1 </span><br><br>
+  Reach the door before the light turns off!<br><br>
+   Move quickly and look for the motion sensor cue!
+</div>
+
+
+<!-- Instruction 2: Bathroom -->
+<div id="instruction-box-2" style="display: none;" class="instruction-box">
+  <button id="go-to-livingroom" style="margin-bottom: 10px;">➡️ Go to Living Room</button>
+   <span class="instruction-title">Challenge 2</span><br><br>
+  Turn on the bathroom light using the button!<br><br>
+  Wait and watch for the PIR sensor to respond.
+</div>
+
+<!-- Instruction 3: Living Room -->
+<div id="instruction-box-3" style="display: none;" class="instruction-box">
+  <button id="go-to-bedroom" style="margin-bottom: 10px;">🛏 Go to Bedroom</button>
+  <span class="instruction-title">Challenge 3</span><br><br>
+  Detect movement in the living room using the motion sensor.<br><br>
+  See how Ben's smart home responds!
+</div>
+
+<!-- Instruction 4: Bedroom -->
+<div id="instruction-box-4" style="display: none;" class="instruction-box">
+  <button id="go-to-house" style="margin-bottom: 10px;">🏠 Go to House View</button>
+  <span class="instruction-title">Challenge 4</span><br><br>
+  Welcome to the bedroom!<br><br>
+  This is where Ben ends his day – explore how the bedroom adapts to his needs.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Sensor Message Log -->
+
+
+
+
+ <!--Here, we will be adding the game containers, where the score will be shown -->
+<!-- UI Container for score and instructions -->
+<!-- Score Bar -->
+<div id="score-bar-container">
+  <div id="score-bar"></div>
+</div>
+
+
+
 
 
 
@@ -53,6 +119,8 @@ align-items: center;
 justify-content: center; 
 z-index: 9999;">
 
+
+
 <!--  Here we will be writing the h1 for the scene(First page )-->
   <h1>Welcome to Ben SmartHouse</h1>
   <p>Begin your journey with NeuroTech to help Ben manage his smart home efficiently!</p>
@@ -67,30 +135,32 @@ z-index: 9999;">
 </div>
 
 
+<!--container for the livingroom  -->
+  <div class="game-screen" id="livingroom-challenge">
+   
+  </div>
+
+
+
+
   <!--container for the livingroom  -->
   <div id="livingroom-container" style="width: 100vw; height: 100vh; display: none;"></div>
-  <div class="game-screen" id="livingroom-challenge">
-    <h2>🛋️ Living Room Challenge</h2>
-    <p>The lights are on and no one is home. Let's turn them off.</p>
-    <button id="livingroom-complete-button">✅ Lights Off</button>
-  </div>
-</div>
+  
+ 
    <!--container for the bathroom  -->
-  <div id="bathroom-container" style="display: none; width: 100vw; height: 100vh;"></div>
-  <div class="game-screen" id="bathroom-challenge">
-    <h2>🛁 Bathroom Challenge</h2>
-    <p>Ben left the bathroom light on. Help him turn it off!</p>
-    <button id="bathroom-complete-button">✅ Light Turned Off</button>
+  <div id="bathroom-container" style="display: none; width: 100vw; height: 100vh;">
   </div>
-</div>
+
+  
+ 
 <!-- Conatiner for bedroom -->
 <div id="bedroom-container" style="display: none; width: 100vw; height: 100vh;"></div>
-<div class="game-screen" id="bedroom-challenge">
-    <h2>🛏️ Bedroom Challenge</h2>
-    <p>Ben forgot the lamp on in his room. Save energy!</p>
-    <button id="bedroom-complete-button">✅ Fixed</button>
-  </div>
-</div>
+
+
+<!-- House View Container -->
+<div id="house-container" style="display: none; width: 100vw; height: 100vh;"></div>
+ 
+  
 
 
   
@@ -146,6 +216,8 @@ z-index: 9999;">
   <script type="module" src="{{ url_for('static', filename='planet.js') }}"></script>
    
   <script type="module" src="{{ url_for('static', filename='main.js') }}"></script>
+  
+<script type="module" src="{{ url_for('static', filename='porch.js') }}"></script>
 
 
   <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
