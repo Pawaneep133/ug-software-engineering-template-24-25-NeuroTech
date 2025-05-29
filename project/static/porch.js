@@ -9,6 +9,7 @@ import * as CANNON from 'https://cdn.skypack.dev/cannon-es';
 
 
 
+
 // Here we will be exporting the class that builds and run the Porch .
 export class PorchRoom {
   constructor(container) {
@@ -332,6 +333,11 @@ _PlayerhandleMovement() {
 
   vel.x = 0;
   vel.z = 0;
+
+  
+
+
+  
 // Moving forward "W"
   if (this.keys['KeyW']) vel.z -= speed;
 // Moving backward "S"

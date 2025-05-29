@@ -20,7 +20,7 @@ import { BathroomHouse } from '/static/bathroom.js';
 // importing BathroomHouse from bedroom.js
 import { BedroomHouse } from '/static/bedroom.js';
 // importing the audio  from the audioRoom.js
-import { audio } from './audioRoom.js';
+import { audio } from './audio.menu.js';
 // importing the porch file  from the PorchRoom.js
 import { PorchRoom } from '/static/porch.js';
 
@@ -154,23 +154,27 @@ class ThreejsSceneManager {
 // Function for Scene Switching
 // Whenever Player click on the button, an event will happen
   _settingupUIHouseControls() {
-    document.getElementById('zoom-to-city-button')?.addEventListener('click', () => { 
-      this.currentSceneNeuroTech = 'city'; // setting the current scene to city( the project last year being used) 
-      this._Smooting_zoom_House(this.HouseCamera, new THREE.Vector3(1200, 800, 1200), new THREE.Vector3(0, 0, 0));
+    //document.getElementById('zoom-to-city-button')?.addEventListener('click', () => { 
+     // this.currentSceneNeuroTech = 'city'; // setting the current scene to city( the project last year being used) 
+      //this._Smooting_zoom_House(this.HouseCamera, new THREE.Vector3(1200, 800, 1200), new THREE.Vector3(0, 0, 0));
 
-      document.getElementById('planet-controls').style.display = 'none';
+      //document.getElementById('planet-controls').style.display = 'none';
 
       // Displaying  city-controls and hiding the planet-controls
-      document.getElementById('city-controls').style.display = 'block';
-       audio.playplanetPageSound(); // playing the sound 
+      //document.getElementById('city-controls').style.display = 'block';
+      // audio.playplanetPageSound(); // playing the sound 
      
       
-    });
+   // });
 
 
   // Here, we will be setting for the Starting page  to the planet(Introduction page)page
-  
     document.getElementById('start-button')?.addEventListener('click', () => {
+       audio.playButtonClick();
+       setTimeout(() => {
+  audio.playplanetPageSound(); //  Second sound after delay
+}, 300); // Delay in milliseconds (adjust as needed)
+     
     // Here, we will be hidig the start-container, using none 
    document.getElementById('start-container').style.display = 'none'; 
    // going to the planet-controls
@@ -179,107 +183,163 @@ class ThreejsSceneManager {
 
 
 
-   // Back to 2 second page
-    document.getElementById('zoom-to-planet-button')?.addEventListener('click', () => { // when click on button
-      this.currentSceneNeuroTech = 'planet';// setting the current scene to planet
-      this._Smooting_zoom_House(this.planetMainMenuScene.getCamera(), new THREE.Vector3(0, 700, 1800), new THREE.Vector3(0, 0, 0));
-      document.getElementById('city-controls').style.display = 'none';
-      // Displaying  city-controls and hiding the planet-controls
-      document.getElementById('planet-controls').style.display = 'block';
-      audio.stopplanetPageSound();    // playing the sound 
-     
-     
-      
-    });
- 
+document.getElementById('zoom-to-city-button')?.addEventListener('click', () => {
+  this.currentSceneNeuroTech = 'city';
+  this._Smooting_zoom_House(this.HouseCamera, new THREE.Vector3(1200, 800, 1200), new THREE.Vector3(0, 0, 0));
 
-    // Reseting all of the events in the scene 
-    document.getElementById('reset-button')?.addEventListener('click', () => {
-      resetEffectsCity(this.HouseScene); 
-    });
-  const livingroomBtn = document.getElementById('enter-livingroom-button'); // Get the button element
+  const canvas = document.getElementById('three-canvas');
+  if (canvas) canvas.style.display = 'block';
 
-  if (livingroomBtn) {
-  livingroomBtn.addEventListener('click', () => { // Set up click event listener
-    const canvas = document.getElementById('three-canvas'); // Get main 3D canvas
-    const container = document.getElementById('livingroom-container'); // Get container for living room experience
+  document.getElementById('planet-controls').style.display = 'none';
+  document.getElementById('city-controls').style.display = 'block'; // this line is key
+});
 
-    if (canvas) canvas.style.display = 'none'; // Hide the main canvas
-    if (container) {
-      container.style.display = 'block'; // Show the living room container
-      new LivingRoomHouse(container); // Start the living room experience
-    } else {
-      console.error('Error'); // Log error if container not found
-    }
+
+
+//  Here we will be setting controls for room 
+// This will switch from main instruction page(planet.js ) to porch container 
+// When click on zoom-to-city-button button which has been set up 
+  document.getElementById('go-to-porch-button')?.addEventListener('click', () => {
+  audio.playButtonClick(); // Playing the noise again 
+  audio.stopplanetPageSound(); /// again stoping the sound 
+
+  // Then, This will be hide the planent controls 
+  document.getElementById('planet-controls').style.display = 'none';
+  document.getElementById('ui').style.display = 'none'; 
+
+  const canvas_1 = document.getElementById('three-canvas');
+  if (canvas_1) canvas_1.style.display = 'none';
+
+  // Hiding the other containerds and the style, this includes the bathroom container, living container, bedroom container 
+  ['bathroom-container', 'livingroom-container', 'bedroom-container'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
   });
-}
-// Get the button element
- const bathroomBtn = document.getElementById('enter-bathroom-button');
-    if (bathroomBtn) {
-      // Set up click event listener
-      bathroomBtn.addEventListener('click', () => {
-        const canvas = document.getElementById('three-canvas');
-        // Get container for Bathroom experience
-        const container = document.getElementById('bathroom-container');
-        // Hide the main canvas
-        if (canvas) canvas.style.display = 'none';
-        if (container) {
-          container.style.display = 'block';2
-          // Show the Bathroom container
-          new BathroomHouse(container);
-        } else {
-          console.error('Missing');
-        }
-      });
-    }
-    
-// Get the button element
-  const bedroomButton = document.getElementById('enter-bedroom-button');
-if (bedroomButton) {
-   // Set up click event listener
-  bedroomButton.addEventListener('click', () => {
-    const canvas = document.getElementById('three-canvas');
-     // Get container for Bedroom
-    const container = document.getElementById('bedroom-container');
-        // Hide the main canvas
-    if (canvas) canvas.style.display = 'none';
-    if (container) {
-      container.style.display = 'block';
-         // Show the Bedroom container
-      new BedroomHouse(container);
-    } else {
-      console.error('error');
-    }
+
+  // Here we have created variable which stores the porchContainer
+  const porchContainer_House = document.getElementById('porch-container');
+  // check if there is porchContainer
+  if (porchContainer_House) {
+    // shpw the porch container scene 
+    porchContainer_House.style.display = 'block';
+
+    // Here, we setting variable and storing instruction-boxs
+    const message = document.getElementById('instruction-box');
+    // if the message box exits show on the screen
+    if (message) message.style.display = 'block';
+
+    // making new instance, which pass out the porchContainer
+    if (typeof PorchRoom === 'function') {
+      new PorchRoom(porchContainer_House);
+    } 
+  } 
+});
+
+
+// Porch to Bathroom//
+// Here, i will be setting the page switch from main porch to bathroom 
+document.getElementById('start-porch-button')?.addEventListener('click', () => {
+audio.playButtonClick(); // Playing the noise again 
+  // Hiding the other containerds and the style, this includes the porch container, living container, bedroom container 
+  ['porch-container', 'livingroom-container', 'bedroom-container', 'planet-controls', 'instruction-box'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
   });
-}
 
-// Get the button element
-const porchButton = document.getElementById('enter-porch-button');
-if (porchButton) {
-  // Set up click event listener
-  porchButton.addEventListener('click', () => {
-    const canvas = document.getElementById('three-canvas');
-    const container = document.getElementById('porch-container');
-    
-    if (canvas) canvas.style.display = 'none';
-    if (container) {
-      container.style.display = 'block';
-      // Show the Bedroom container
-      new PorchRoom(container); 
-    } else {
-      console.error('error');
-    }
-  });
-}
-
-
-
-
+  // Here, we will be hiding the  canvas
+  const canvas = document.getElementById('three-canvas');
+  if (canvas) canvas.style.display = 'none';
 
   
+  // Here we have created variable which stores the bathroomContainer
+  const bathroomContainer_House = document.getElementById('bathroom-container');
+   // check if there is bathroomcontainer
+  if (bathroomContainer_House) {
+       // show the porch container scene 
+    bathroomContainer_House.style.display = 'block';
+      // making new instance, which pass out the bathroomhouse
+    new BathroomHouse(bathroomContainer_House);
+  } else {
+    console.error('bathroom-container not found.');
+  }
 
+     // Here, we setting variable and storing instruction-boxs
+  const instructionBox2 = document.getElementById('instruction-box-2');
+  // if the message box exits show on the screen
+  if (instructionBox2) {
+    // Show into the container
+    instructionBox2.style.display = 'block';
+  } 
 
   
+});
+
+document.getElementById('go-to-livingroom')?.addEventListener('click', () => {
+ audio.playButtonClick(); // Playing the noise again 
+  ['bathroom-container', 'bedroom-container', 'porch-container', 'planet-controls', 'instruction-box', 'instruction-box-2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // Hide the 3D canvas
+  const canvas = document.getElementById('three-canvas');
+  if (canvas) canvas.style.display = 'none';
+
+  // Show the Living Room container
+  const livingroomContainer = document.getElementById('livingroom-container');
+  if (livingroomContainer) {
+    livingroomContainer.style.display = 'block';
+    new LivingRoomHouse(livingroomContainer);
+  } else {
+    console.error('livingroom-container not found.');
+  }
+
+  // Show instruction box for Living Room
+  const instructionBox3 = document.getElementById('instruction-box-3');
+  if (instructionBox3) {
+    instructionBox3.style.display = 'block';
+  } else {
+    console.error('instruction-box-3 not found.');
+  }
+});
+
+
+document.getElementById('go-to-bedroom')?.addEventListener('click', () => {
+  audio.playButtonClick(); // Play the button click sound
+
+  // Hide all other containers
+  ['bathroom-container', 'livingroom-container', 'porch-container', 'planet-controls', 'instruction-box', 'instruction-box-3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // Hide the 3D canvas
+  const canvas = document.getElementById('three-canvas');
+  if (canvas) canvas.style.display = 'none';
+
+  // Show the Bedroom container
+  const bedroomContainer = document.getElementById('bedroom-container');
+  if (bedroomContainer) {
+    bedroomContainer.style.display = 'block';
+    new BedroomHouse(bedroomContainer); // Initialize Bedroom experience
+  } else {2
+    console.error('bedroom-container not found.');
+  }
+
+  // Show instruction box for Bedroom
+  const instructionBox4 = document.getElementById('instruction-box-4');
+  if (instructionBox4) {
+    instructionBox4.style.display = 'block';
+  } else {
+    console.error('instruction-box-4 not found.');
+  }
+});
+
+
+
+
+
+
 
 
   }

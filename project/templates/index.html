@@ -30,7 +30,9 @@
 
     <!--setting up the three-canvas   -->
   <canvas id="three-canvas"></canvas>
-<textarea id="messages" rows="10" cols="50" readonly></textarea>
+  
+
+
 <!-- Here we will be creating the container Container for Porch -->
 <!-- Porch container (Three.js will render into this) -->
 <div id="porch-container" style="width: 100vw; height: 100vh; display: none; position: relative;"></div>
@@ -42,36 +44,39 @@
 <div id="instruction-box">
   
 <button id="start-porch-button">Enter Bathroom</button>
-  <span class="instruction-title">Challenge 1 </span><br><br>
-  Reach the door before the light turns off!<br><br>
-   Move quickly and look for the motion sensor cue!
+  <span class="instruction-title">Challenge 1</span><br><br>
+Ben enters the bathroom in the morning.<br><br>
+Press the button to turn on the bathroom light and activate the shower.<br><br>
+Don't forget to turn them off when you're done — save water and electricity!
 </div>
 
 
-<!-- Instruction 2: Bathroom -->
-<div id="instruction-box-2" style="display: none;" class="instruction-box">
-  <button id="go-to-livingroom" style="margin-bottom: 10px;">➡️ Go to Living Room</button>
-   <span class="instruction-title">Challenge 2</span><br><br>
-  Turn on the bathroom light using the button!<br><br>
-  Wait and watch for the PIR sensor to respond.
+<div id="instruction-box-2">
+  <button id="go-to-livingroom">➡️ Go to Living Room</button>
+ <span class="instruction-title">Challenge 2</span><br><br>
+Ben enters the bathroom in the morning.<br><br>
+Press the button to turn on the bathroom light and activate the shower.<br><br>
+Don't forget to turn them off when you're done — save water and electricity!.
 </div>
 
 <!-- Instruction 3: Living Room -->
 <div id="instruction-box-3" style="display: none;" class="instruction-box">
   <button id="go-to-bedroom" style="margin-bottom: 10px;">🛏 Go to Bedroom</button>
   <span class="instruction-title">Challenge 3</span><br><br>
-  Detect movement in the living room using the motion sensor.<br><br>
-  See how Ben's smart home responds!
+Ben is relaxing in the living room.<br><br>
+Move around to activate the motion sensor and see how the light reacts.<br><br>
+Sometimes he leaves it on without being there — wasting energy!
 </div>
 
 <!-- Instruction 4: Bedroom -->
+<!-- Instruction 4: Bedroom -->
 <div id="instruction-box-4" style="display: none;" class="instruction-box">
-  <button id="go-to-house" style="margin-bottom: 10px;">🏠 Go to House View</button>
-  <span class="instruction-title">Challenge 4</span><br><br>
-  Welcome to the bedroom!<br><br>
-  This is where Ben ends his day – explore how the bedroom adapts to his needs.
+ <span class="instruction-title">Challenge 4</span><br><br>
+Ben ends his day in the bedroom.<br><br>
+Press the button to turn on the TV. It will automatically turn off after a while.<br><br>
+This shows smart timeout settings — helping reduce energy waste while Ben falls asleep.</strong>!<br><br>
+ Thank For playing NeuroTechGame, We hope you’ve learned how energy can be wasted in Ben’s home — and how you can adapt those lessons in your own life.
 </div>
-
 
 
 
@@ -135,6 +140,7 @@ z-index: 9999;">
 </div>
 
 
+
 <!--container for the livingroom  -->
   <div class="game-screen" id="livingroom-challenge">
    
@@ -145,8 +151,8 @@ z-index: 9999;">
 
   <!--container for the livingroom  -->
   <div id="livingroom-container" style="width: 100vw; height: 100vh; display: none;"></div>
-  
- 
+
+
    <!--container for the bathroom  -->
   <div id="bathroom-container" style="display: none; width: 100vw; height: 100vh;">
   </div>
@@ -157,9 +163,10 @@ z-index: 9999;">
 <div id="bedroom-container" style="display: none; width: 100vw; height: 100vh;"></div>
 
 
-<!-- House View Container -->
-<div id="house-container" style="display: none; width: 100vw; height: 100vh;"></div>
- 
+<!-- Add this inside your HTML body -->
+<div id="house-container" style="width: 100vw; height: 100vh; display: none;"></div>
+
+
   
 
 
@@ -193,16 +200,9 @@ z-index: 9999;">
  <!-- This is for the second  page controls  which will be shown to the user -->
 
 
- <div id="city-controls" class="controls" style="display: none;">
-  <h2>House View</h2>
-  <p id="status-text-city">Status: Managing the House</p>
-  <div class="city-buttons"><!-- Bedroom button -->
-    <button id="enter-bathroom-button">Enter Bathroom</button> <!-- Bedroom button -->
-    <button id="enter-livingroom-button">Enter Living Room</button><!-- Bedroom button -->
-    <button id="enter-bedroom-button">Enter Bedroom</button> <!-- Bedroom button -->
-    <button id="enter-porch-button">Enter Porch</button> <!-- Porch button -->
-    <button id="zoom-to-planet-button">Back to Main Menu</button><!-- Bedroom button -->
-  </div>
+<div id="city-controls" style="display: none;">
+  <button id="go-to-porch-button">Enter Porch</button>
+  <!-- Add other buttons if needed -->
 </div>
 
  
