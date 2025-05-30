@@ -62,6 +62,9 @@ export class PorchRoom {
       this.__creatingPorchLamp(); 
     // This function is used for syncing the data from the sensors to turn the light on, when pir detect someone
      this._syncPorchLampSensorHouse();
+     // Adding the function for the smart locl challenge1
+    this._SmartLockChallenge1();
+  
      this._addingDoorRoom(); 
     // Starting the rendering loop 
     this._RenderLoop();
@@ -398,6 +401,34 @@ _RoomSwitching() {
   }
 }
 
+// Here, we will be setting out a function for user to perform a challenge 
+// Name of the funtion
+_SmartLockChallenge1() {
+  // setting out to get the referemce from the html 
+  const lockButton = document.getElementById('start-lock-button');
+  const bathroomButton = document.getElementById('start-porch-button');
+
+  // Here, we will be adding if statment 
+  // if lock button and bathroom button exits 
+  if (lockButton && bathroomButton) {
+    // it will be hiding the bathroom button 
+    bathroomButton.style.display = 'none'; 
+
+  //  Here, we will be getting the event when click on the unlock button
+    lockButton.addEventListener('click', () => {
+      // setting out the code 
+      const code_energy= prompt("Enter the correct answer:");
+      
+      if (code_energy === "5") {
+        // bathroom button will be show 
+        bathroomButton.style.display = 'inline-block'; 
+        //lockbutton will be hide  
+        lockButton.style.display = 'none'; 
+      } 
+      
+    });
+  }
+}
 
 
 // Here, we will be creating an method inside the class, so when the user is in room, they can go back to the main menu page
