@@ -325,7 +325,7 @@ _syncTVWithBedroomButton() {
   // Setting out  the timehouse
   let timeout = null;
  // Here the message will be listen up
-  socket.on('mqtt', (data) => {
+  socket.on('mqtt_message', (data) => {
     try {
        // converting these messages into the objects, so javascript can understand 
       const parsed = JSON.parse(data.message);
