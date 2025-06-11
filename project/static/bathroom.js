@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import * as CANNON from 'https://cdn.skypack.dev/cannon-es';
 //  importing MessageHandler from MessageHandler file
 import MessageHandler from './MessageHandler.js';
+import { audio } from './audio.menu.js';
 
 
 
@@ -20,6 +21,7 @@ export class BathroomHouse {
     this.scene = new THREE.Scene();
     // Setting up the background colour for the scene, it will be dark background 
     this.scene.background = new THREE.Color(0x000000);
+    audio.stopquizSound();
  
 
     // Setting up the camera for the player, on 75 fov, and depending width and height 
@@ -397,6 +399,7 @@ _syncShowerWaterWithButtonHouse() {
         if (!this.water_Shower) return;
       // Turn the water_shower turn 
         this.water_Shower.visible = true;
+        audio.playshowerClick(); 
 
         // Auto turn OFF after 5 seconds
         if (timeout) clearTimeout(timeout);
@@ -406,6 +409,7 @@ _syncShowerWaterWithButtonHouse() {
       }   else if (parsed.value === 0) {
     
     this.water_Shower.visible = false;
+    audio.stopshowerSound(); 
 
     if (timeout) clearTimeout(timeout);
   }

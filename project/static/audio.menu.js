@@ -6,7 +6,7 @@ export class AudioManagerRoom {
     // creating the new Howl objects and storing it 
     this.planetPageSound = new Howl({
     // setting the locationn where the actual audio
-      src: ['/static/Audio/752124__andrewkn__ambient-pad-soundscape.wav'],
+      src: ['/static/Audio/740582__neko_4444__melody-for-something-mysterious.wav'],
       // setting out the loop
       loop: true,
       // setting out the voume
@@ -20,13 +20,27 @@ this.buttonClickSoundHouse = new Howl({
       volume: 1.0,
     });
 
-  // Here, we will be adding button noise
-this.showerClickSoundHouse = new Howl({
+
+// Here, i will be adding discoSound
+this.discoSound = new Howl({
     // setting up the volume  and src
-      src: ['/static/Audio/ui-button-click-5-327756.mp3'],
+      src: ['/static/Audio/706284__ztidlen__discoiasound-discogenre-15.mp3'],
       volume: 1.0,
     });
 
+// Here, i will be adding quizzSound
+this.quizzSound = new Howl({
+    // setting up the volume  and src
+      src: ['/static/Audio/220060__portwain__quiz-game-music-loop-bpm-90.wav'],
+      volume: 1.0,
+    }); 
+
+// Here, i will be adding showersound
+this.showersound = new Howl({
+    // setting up the volume  and src
+      src: ['/static/Audio/382902__daphne_in_wonderland__bathroom-water-leak-01.wav'],
+      volume: 5.0,
+    });
 
     
 
@@ -49,15 +63,31 @@ this.showerClickSoundHouse = new Howl({
   playButtonClick() {
     this.buttonClickSoundHouse.play();
   }
-
-   playshowerClick() {
-    this.showerClickSoundHouse.play();
+  // Adding the disco
+   playdiscoClick() {
+    this.discoSound.play();
   }
+  // stoping the disco sound
 
+   stopdiscoSound() {
+    this.discoSound.stop();
+  }
+    // Adding the quizz sound
+  playquizClick() {
+    this.quizzSound.play();
+  }
+  // stoping the quizz sound
+   stopquizSound() {
+    this.quizzSound.stop();
+  }
+  // Adding the shower sound
+ playshowerClick() {
+    this.showersound.play();
+  }
+// stoping  the shower sound
    stopshowerSound() {
-    this.showerClickSoundHouse.stop();
+    this.showersound.stop();
   }
-
 
 
 

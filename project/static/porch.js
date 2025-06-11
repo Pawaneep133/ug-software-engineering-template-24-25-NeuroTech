@@ -5,6 +5,7 @@ import * as THREE from 'three';
 // Here, we will be importing cannon-es 
 // CANNON will be used in building the scene in first person, collision, gravity etc.
 import * as CANNON from 'https://cdn.skypack.dev/cannon-es';
+import { audio } from './audio.menu.js';
 
 
 
@@ -19,7 +20,7 @@ export class PorchRoom {
     this.scene = new THREE.Scene();
     // Setting up the background colour for the scene, it will be dark background 
     this.scene.background = new THREE.Color(0x181818);
- 
+    audio.playquizClick(); 
 
     // Setting up the camera for the player, on 75 fov, and depending width and height 
     this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);

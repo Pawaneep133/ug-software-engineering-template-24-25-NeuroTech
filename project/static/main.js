@@ -25,9 +25,6 @@ import { audio } from './audio.menu.js';
 import { PorchRoom } from '/static/porch.js';
 
 
-
-
-
 // Setting up the main ThreejsSceneManager
 // ThreejsSceneManager will manage everything in the scene, such as scene, camera, ground extra
 class ThreejsSceneManager {
@@ -38,16 +35,10 @@ class ThreejsSceneManager {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, canvas: document.querySelector('#three-canvas') });
     // Here, we are setting up the 3d content, which will be cover whole screen 
     this.renderer.setSize(window.innerWidth, window.innerHeight);
-
-
-
     // Here, we are setting the messagehandler to update the data and receive the data 
     this.messageHandler = new MessageHandler();
-    const handler = new MessageHandler();
-
     // Here, Passing the scene and rendering it 
     this.planetMainMenuScene = new planetMainMenuScene(this.renderer);
-
 
 
    // Setting up the scene 
@@ -66,11 +57,6 @@ class ThreejsSceneManager {
     // Enabling for the user game, 360 view, with the camra etc, the usser can zoom in/ zoom out etc 
     this.cityControls360 = new OrbitControls(this.HouseCamera, this.renderer.domElement);
 
-
-
-
-
-
     // Here we setting up the private function, calling the lights and group/
     // This was mainly use to keep the code clean and organise for the teams in NeuroTech.
     this._initHouseLights(); // private function for  the light
@@ -86,11 +72,6 @@ class ThreejsSceneManager {
     this._settingupHouseResizeHandler();
     this._animation();
   }
-
-
-
-
-
   // Here, we will be adding DirectionalLight light 
   _initHouseLights() {
     const HouseDirectionalLight = new THREE.DirectionalLight(0xffffff);
@@ -98,15 +79,11 @@ class ThreejsSceneManager {
     HouseDirectionalLight.position.set(3000, 4000, 3000);
     // Adding into out HouseScene
     this.HouseScene.add(HouseDirectionalLight);
-
-
-
     // Setting up the ambLight
     const ambLight = new THREE.AmbientLight(0x808080, 2);
     // adding into the HouseScene
     this.HouseScene.add(ambLight);
   }
-
 
   // Here, we will be setting the ground of the house(platform)
   _initHouseGround() {
@@ -125,11 +102,8 @@ class ThreejsSceneManager {
   );
 
   this.ground.rotation.x = -Math.PI / 2;
-
   this.HouseScene.add(this.ground); // Adding into our house scene 
 }
-
-
 
  _initHouse() {
     try {
@@ -140,37 +114,10 @@ class ThreejsSceneManager {
     }
   }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Function for Scene Switching
 // Whenever Player click on the button, an event will happen
   _settingupUIHouseControls() {
-    //document.getElementById('zoom-to-city-button')?.addEventListener('click', () => { 
-     // this.currentSceneNeuroTech = 'city'; // setting the current scene to city( the project last year being used) 
-      //this._Smooting_zoom_House(this.HouseCamera, new THREE.Vector3(1200, 800, 1200), new THREE.Vector3(0, 0, 0));
-
-      //document.getElementById('planet-controls').style.display = 'none';
-
-      // Displaying  city-controls and hiding the planet-controls
-      //document.getElementById('city-controls').style.display = 'block';
-      // audio.playplanetPageSound(); // playing the sound 
-     
-      
-   // });
-
-
+    
   // Here, we will be setting for the Starting page  to the planet(Introduction page)page
     document.getElementById('start-button')?.addEventListener('click', () => {
        audio.playButtonClick();
@@ -184,8 +131,6 @@ class ThreejsSceneManager {
    document.getElementById('planet-controls').style.display = 'block'; 
 });
 
-
-
 document.getElementById('zoom-to-city-button')?.addEventListener('click', () => {
   this.currentSceneNeuroTech = 'city';
   this._Smooting_zoom_House(this.HouseCamera, new THREE.Vector3(1200, 800, 1200), new THREE.Vector3(0, 0, 0));
@@ -196,8 +141,6 @@ document.getElementById('zoom-to-city-button')?.addEventListener('click', () => 
   document.getElementById('planet-controls').style.display = 'none';
   document.getElementById('city-controls').style.display = 'block'; // this line is key
 });
-
-
 
 //  Here we will be setting controls for room 
 // This will switch from main instruction page(planet.js ) to porch container 
@@ -237,7 +180,6 @@ document.getElementById('zoom-to-city-button')?.addEventListener('click', () => 
     } 
   } 
 });
-
 
 // Porch to Bathroom//
 // Here, i will be setting the page switch from main porch to bathroom 
@@ -339,16 +281,7 @@ document.getElementById('go-to-bedroom')?.addEventListener('click', () => {
 });
 
 
-
-
-
-
-
-
   }
-
-
-
 
   _settingupHouseResizeHandler() {
     window.addEventListener('resize', () => {
@@ -358,14 +291,6 @@ document.getElementById('go-to-bedroom')?.addEventListener('click', () => {
       this.renderer.setSize(window.innerWidth, window.innerHeight);
     });
   }
-
-
-
-
-
-
-
-
   // _Smooting_zoom_House function being used to other scene, with different camera position and certain delay 
   _Smooting_zoom_House(camera, maintargetPositions, targetLookAt, duration = 1.5) { // setting the paramaters inside function, which camera, target psoition, target look at and actuall duration
     
@@ -391,17 +316,6 @@ document.getElementById('go-to-bedroom')?.addEventListener('click', () => {
      // Start the animatiomZoom
     animateZoom();
   }
-
-  
-
-
-  
-  
-  
-  
-  
-  
-  
   // Main render loop for continuously updating and drawing the scene
   // To make it interactive for planet scene 
   _animation() { // defining the function  
@@ -424,9 +338,6 @@ document.getElementById('go-to-bedroom')?.addEventListener('click', () => {
     animateLooping();
   }
 }
-
-
-
 
 // (Issue) - i had issue before in setting up the webpage
 // In order to make sure, it work i have to use DOMContentLoaded

@@ -5,6 +5,8 @@ import * as THREE from 'three';
 // Here, we will be importing cannon-es 
 // CANNON will be used in building the scene in first person, collision, gravity etc.
 import * as CANNON from 'https://cdn.skypack.dev/cannon-es';
+// importing the audio  from the audioRoom.js
+import { audio } from './audio.menu.js';
 
 
 
@@ -219,12 +221,19 @@ _syncSpeakerWithMotionLivingRoom() {
       if (parsed.room === 'living' && parsed.component === 'pir' && parsed.value === 1) {
         // a glowing purple colour will be shown
         this.livingSpeaker.material.emissive.setHex(0xff00ff); 
+        audio.playdiscoClick(); 
         // setting out timeout, so light will be on for some time 
         if (timeout) clearTimeout(timeout);
         timeout = setTimeout(() => {
           this.livingSpeaker.material.emissive.setHex(0x000000);
         }, 5000);
-      }
+
+      } else if (parsed.value === 0) {
+  
+    if (timeout) clearTimeout(timeout); 
+    this.livingSpeaker.material.emissive.setHex(0x000000); 
+    audio.stopdiscoSound(); 
+  }
     } catch (err) {  // setting error if problem 
       console.error('Speaker:', err);
     }
