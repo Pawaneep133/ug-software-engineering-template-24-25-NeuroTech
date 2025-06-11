@@ -32,6 +32,7 @@ import { PorchRoom } from '/static/porch.js';
 // ThreejsSceneManager will manage everything in the scene, such as scene, camera, ground extra
 class ThreejsSceneManager {
   constructor() { // function as class is created 
+
     // Setting up the renderer for the 3d content 
     // Reference - Google/ Previous project 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, canvas: document.querySelector('#three-canvas') });
@@ -42,6 +43,8 @@ class ThreejsSceneManager {
 
     // Here, we are setting the messagehandler to update the data and receive the data 
     this.messageHandler = new MessageHandler();
+    const handler = new MessageHandler();
+
     // Here, Passing the scene and rendering it 
     this.planetMainMenuScene = new planetMainMenuScene(this.renderer);
 

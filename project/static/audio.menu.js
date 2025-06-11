@@ -20,6 +20,14 @@ this.buttonClickSoundHouse = new Howl({
       volume: 1.0,
     });
 
+  // Here, we will be adding button noise
+this.showerClickSoundHouse = new Howl({
+    // setting up the volume  and src
+      src: ['/static/Audio/ui-button-click-5-327756.mp3'],
+      volume: 1.0,
+    });
+
+
     
 
 
@@ -41,6 +49,16 @@ this.buttonClickSoundHouse = new Howl({
   playButtonClick() {
     this.buttonClickSoundHouse.play();
   }
+
+   playshowerClick() {
+    this.showerClickSoundHouse.play();
+  }
+
+   stopshowerSound() {
+    this.showerClickSoundHouse.stop();
+  }
+
+
 
 
 

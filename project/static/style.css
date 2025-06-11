@@ -218,7 +218,7 @@ body, html{
   pointer-events: none;
 }
 
-#start-porch-button,#go-to-livingroom,#go-to-bedroom,#go-to-house,#go-to-porch-button,#go-to-end-view{
+#start-porch-button,#start-lock-button, #go-to-livingroom,#go-to-bedroom,#go-to-house,#go-to-porch-button,#go-to-end-view{
   position: fixed;
   bottom: 100px;
   left: 20px;
@@ -262,3 +262,37 @@ body, html{
   position: absolute;
   z-index: 10;
 }
+
+#on-water-button{
+  position: absolute;
+  top: 20px;
+  right: -900px; 
+  padding: 5px 8px;
+  font-size: 14px;
+  background-color: #cc3d00;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+#stop-water-button{
+  position: absolute;
+  top: 48px;
+  right: -900px; 
+  padding: 5px 8px;
+  font-size: 14px;
+  background-color: #cc3d00;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease;
+  z-index: 10;
+}
+
+

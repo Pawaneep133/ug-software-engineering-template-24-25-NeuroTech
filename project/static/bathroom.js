@@ -5,6 +5,8 @@ import * as THREE from 'three';
 // Here, we will be importing cannon-es 
 // CANNON will be used in building the scene in first person, collision, gravity etc.
 import * as CANNON from 'https://cdn.skypack.dev/cannon-es';
+//  importing MessageHandler from MessageHandler file
+import MessageHandler from './MessageHandler.js';
 
 
 
@@ -17,12 +19,46 @@ export class BathroomHouse {
     // Creating a new three.js scene for the experience for player
     this.scene = new THREE.Scene();
     // Setting up the background colour for the scene, it will be dark background 
-    this.scene.background = new THREE.Color(0x181818);
+    this.scene.background = new THREE.Color(0x000000);
  
 
     // Setting up the camera for the player, on 75 fov, and depending width and height 
     this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     // setting up the position of the camera
+    const handler = new MessageHandler();
+
+    // I will be here sending the message back to mqttt then esp32 
+    // When on-water-button is click 
+    document.getElementById('on-water-button').addEventListener('click', () => {
+    // sending this message, turning 1
+    handler.sendMessageToMQTT(
+    'middle',        
+    'bathroom',   
+    'button',        
+    1,               
+    'On'  
+    );
+
+  
+    });
+
+    // When stop-water-button is click
+   document.getElementById('stop-water-button').addEventListener('click', () => {
+   // sending this message, turning 0
+    handler.sendMessageToMQTT(
+    'middle',        
+    'bathroom',    
+    'button',        
+    0,               
+    'Stoping '  
+    );
+    
+
+  
+    });
+
+
+
     this.camera.position.set(0, 1.6, 5);
 
     // // Create a WebGL renderer 
@@ -76,7 +112,7 @@ export class BathroomHouse {
 // Here, i will be creating method for the livingroon to set out the light inside the room
   _createRoomLights() {
     // Setting out the hemiLightLivingroom in the scene 
-    const hemiLightLivingroom = new THREE.HemisphereLight(0xffffff, 0x444444, 1.2);
+    const hemiLightLivingroom = new THREE.HemisphereLight(0xffffff, 0x444444, 0.05); // almost no ambient
     // adding the light to the scene 
     this.scene.add(hemiLightLivingroom);
 
@@ -187,9 +223,9 @@ _addingBathroomLight() {
   this.bulb.position.set(0, 3.8, 0);
 
   // setting the bulb with point, so we can on and of bulb 
-  this.bulbLight = new THREE.PointLight(0xffffcc, 0, 7);
+  this.bulbLight = new THREE.PointLight(0xffffcc,0, 0);
   // Setting the position of the bulb light(Point Light)
-  this.bulbLight.position.set(0, 3.8, 0);
+  this.bulbLight.position.set(0, 5.5, 0); // 5.5 is full ceiling height
 
   // Here we will be grouping itw
   const group = new THREE.Group();
@@ -223,7 +259,9 @@ _syncBathroomLightWithButton() {
       if (parsed.room === 'bathroom' && parsed.component === 'button' && parsed.value === -1) {
         // Turn ON the bulb
         this.bulb.material.emissive.setHex(0xffffcc);  // warm yellow glow
-        this.bulbLight.intensity = 1;
+        this.bulbLight.intensity = 1.7;
+      
+      
 
          // This was used mainly if the previous things is running 
         // if previous timer is running then clear, if not 
@@ -233,6 +271,13 @@ _syncBathroomLightWithButton() {
           this.bulbLight.intensity = 0; 
         }, 6000); // setting out the intensity and the number of second 
       }
+       else if (parsed.value === 0) {
+    
+    this.bulb.material.emissive.setHex(0x000000);
+    this.bulbLight.intensity = 0;
+
+    if (timeout) clearTimeout(timeout);
+  }
     } catch (err) {
       console.error('Error:', err);
     }
@@ -291,14 +336,14 @@ _creatingShower_Room() {
   const head_Shower = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 16), material);
   head_Shower.position.set(-7.5, 3.1, -6.5);
 
-// Section two - Water
+// Section two - Water shower
   const water_Shower = new THREE.Mesh(
      // Here, i will be creating the variable for the water, to show the water, it will be in cylinder shape.
     new THREE.CylinderGeometry(0.03, 0.03, 1),
     // setting up the colour of the water and setting up to the transparent
     new THREE.MeshBasicMaterial({ color: 0x00aaff, transparent: true, opacity: 0.5 })
   );
-   // Setting up the position of the water 
+   // Setting up the position of the water shower
   water_Shower.position.set(-7.5, 2.55, -6.5);
   // Setting up the visiblity of the water, at the moment it is set up to the false.
   // It will be on - when inputing the interaction, and connecting to the sensors.
@@ -358,7 +403,15 @@ _syncShowerWaterWithButtonHouse() {
         timeout = setTimeout(() => {
           this.water_Shower.visible = false;
         }, 5000); // setting out the intensity and the number of second 
-      }  // setting the error 
+      }   else if (parsed.value === 0) {
+    
+    this.water_Shower.visible = false;
+
+    if (timeout) clearTimeout(timeout);
+  }
+      
+      
+      // setting the error 
     } catch (err) {
       console.error('Failed:', err);
     }
