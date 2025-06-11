@@ -1,6 +1,3 @@
-// The main.js and planet.js were retained from a similar project by Pawandeep Singh, which was done last year.
-
-
 
 // Importing libraries for the NeuroTech Project
 // Importing the library for the three.js
